@@ -1,0 +1,155 @@
+measure_code,measure_label,TLIST(A1),year,C03789V04537,Ireland,unit,value,source_table,frequency,break_flag
+KTA30C01,Number of acute inpatient beds,2014,2014,IE0,Ireland,Number,10480.0,KTA30,annual,False
+KTA30C01,Number of acute inpatient beds,2015,2015,IE0,Ireland,Number,10473.0,KTA30,annual,False
+KTA30C01,Number of acute inpatient beds,2016,2016,IE0,Ireland,Number,10592.0,KTA30,annual,False
+KTA30C01,Number of acute inpatient beds,2017,2017,IE0,Ireland,Number,10665.0,KTA30,annual,False
+KTA30C01,Number of acute inpatient beds,2018,2018,IE0,Ireland,Number,10856.0,KTA30,annual,False
+KTA30C01,Number of acute inpatient beds,2019,2019,IE0,Ireland,Number,10951.0,KTA30,annual,False
+KTA30C01,Number of acute inpatient beds,2020,2020,IE0,Ireland,Number,11048.0,KTA30,annual,False
+KTA30C01,Number of acute inpatient beds,2021,2021,IE0,Ireland,Number,11337.0,KTA30,annual,False
+KTA30C01,Number of acute inpatient beds,2022,2022,IE0,Ireland,Number,11581.0,KTA30,annual,False
+KTA30C01,Number of acute inpatient beds,2023,2023,IE0,Ireland,Number,11907.0,KTA30,annual,False
+KTA30C01,Number of acute inpatient beds,2024,2024,IE0,Ireland,Number,12016.0,KTA30,annual,False
+KTA30C02,Number of  inpatient discharges,2014,2014,IE0,Ireland,Number,628183.0,KTA30,annual,False
+KTA30C02,Number of  inpatient discharges,2015,2015,IE0,Ireland,Number,630557.0,KTA30,annual,False
+KTA30C02,Number of  inpatient discharges,2016,2016,IE0,Ireland,Number,640526.0,KTA30,annual,False
+KTA30C02,Number of  inpatient discharges,2017,2017,IE0,Ireland,Number,638410.0,KTA30,annual,False
+KTA30C02,Number of  inpatient discharges,2018,2018,IE0,Ireland,Number,647401.0,KTA30,annual,False
+KTA30C02,Number of  inpatient discharges,2019,2019,IE0,Ireland,Number,646904.0,KTA30,annual,False
+KTA30C02,Number of  inpatient discharges,2020,2020,IE0,Ireland,Number,566981.0,KTA30,annual,False
+KTA30C02,Number of  inpatient discharges,2021,2021,IE0,Ireland,Number,597986.0,KTA30,annual,False
+KTA30C02,Number of  inpatient discharges,2022,2022,IE0,Ireland,Number,612622.0,KTA30,annual,False
+KTA30C02,Number of  inpatient discharges,2023,2023,IE0,Ireland,Number,652650.0,KTA30,annual,False
+KTA30C02,Number of  inpatient discharges,2024,2024,IE0,Ireland,Number,696979.0,KTA30,annual,False
+KTA30C03,Total inpatient bed-days used,2014,2014,IE0,Ireland,Number,3447023.0,KTA30,annual,False
+KTA30C03,Total inpatient bed-days used,2015,2015,IE0,Ireland,Number,3531508.0,KTA30,annual,False
+KTA30C03,Total inpatient bed-days used,2016,2016,IE0,Ireland,Number,3561337.0,KTA30,annual,False
+KTA30C03,Total inpatient bed-days used,2017,2017,IE0,Ireland,Number,3593177.0,KTA30,annual,False
+KTA30C03,Total inpatient bed-days used,2018,2018,IE0,Ireland,Number,3691696.0,KTA30,annual,False
+KTA30C03,Total inpatient bed-days used,2019,2019,IE0,Ireland,Number,3708449.0,KTA30,annual,False
+KTA30C03,Total inpatient bed-days used,2020,2020,IE0,Ireland,Number,3267119.0,KTA30,annual,False
+KTA30C03,Total inpatient bed-days used,2021,2021,IE0,Ireland,Number,3434859.0,KTA30,annual,False
+KTA30C03,Total inpatient bed-days used,2022,2022,IE0,Ireland,Number,3737523.0,KTA30,annual,False
+KTA30C03,Total inpatient bed-days used,2023,2023,IE0,Ireland,Number,3965332.0,KTA30,annual,False
+KTA30C03,Total inpatient bed-days used,2024,2024,IE0,Ireland,Number,4122460.0,KTA30,annual,False
+KTA30C04,Percentage of inpatient bed-days used by patients aged 65 years and over,2014,2014,IE0,Ireland,%,51.4,KTA30,annual,False
+KTA30C04,Percentage of inpatient bed-days used by patients aged 65 years and over,2015,2015,IE0,Ireland,%,52.1,KTA30,annual,False
+KTA30C04,Percentage of inpatient bed-days used by patients aged 65 years and over,2016,2016,IE0,Ireland,%,52.4,KTA30,annual,False
+KTA30C04,Percentage of inpatient bed-days used by patients aged 65 years and over,2017,2017,IE0,Ireland,%,53.0,KTA30,annual,False
+KTA30C04,Percentage of inpatient bed-days used by patients aged 65 years and over,2018,2018,IE0,Ireland,%,53.9,KTA30,annual,False
+KTA30C04,Percentage of inpatient bed-days used by patients aged 65 years and over,2019,2019,IE0,Ireland,%,54.4,KTA30,annual,False
+KTA30C04,Percentage of inpatient bed-days used by patients aged 65 years and over,2020,2020,IE0,Ireland,%,54.5,KTA30,annual,False
+KTA30C04,Percentage of inpatient bed-days used by patients aged 65 years and over,2021,2021,IE0,Ireland,%,54.2,KTA30,annual,False
+KTA30C04,Percentage of inpatient bed-days used by patients aged 65 years and over,2022,2022,IE0,Ireland,%,56.9,KTA30,annual,False
+KTA30C04,Percentage of inpatient bed-days used by patients aged 65 years and over,2023,2023,IE0,Ireland,%,57.1,KTA30,annual,False
+KTA30C04,Percentage of inpatient bed-days used by patients aged 65 years and over,2024,2024,IE0,Ireland,%,56.9,KTA30,annual,False
+KTA30C05,Average length of stay for inpatients,2014,2014,IE0,Ireland,days,5.5,KTA30,annual,False
+KTA30C05,Average length of stay for inpatients,2015,2015,IE0,Ireland,days,5.6,KTA30,annual,False
+KTA30C05,Average length of stay for inpatients,2016,2016,IE0,Ireland,days,5.6,KTA30,annual,False
+KTA30C05,Average length of stay for inpatients,2017,2017,IE0,Ireland,days,5.6,KTA30,annual,False
+KTA30C05,Average length of stay for inpatients,2018,2018,IE0,Ireland,days,5.7,KTA30,annual,False
+KTA30C05,Average length of stay for inpatients,2019,2019,IE0,Ireland,days,5.7,KTA30,annual,False
+KTA30C05,Average length of stay for inpatients,2020,2020,IE0,Ireland,days,5.8,KTA30,annual,False
+KTA30C05,Average length of stay for inpatients,2021,2021,IE0,Ireland,days,5.7,KTA30,annual,False
+KTA30C05,Average length of stay for inpatients,2022,2022,IE0,Ireland,days,6.1,KTA30,annual,False
+KTA30C05,Average length of stay for inpatients,2023,2023,IE0,Ireland,days,6.1,KTA30,annual,False
+KTA30C05,Average length of stay for inpatients,2024,2024,IE0,Ireland,days,5.9,KTA30,annual,False
+KTA30C06,Surgical inpatients,2014,2014,IE0,Ireland,Number,134172.0,KTA30,annual,False
+KTA30C06,Surgical inpatients,2015,2015,IE0,Ireland,Number,134298.0,KTA30,annual,False
+KTA30C06,Surgical inpatients,2016,2016,IE0,Ireland,Number,132755.0,KTA30,annual,False
+KTA30C06,Surgical inpatients,2017,2017,IE0,Ireland,Number,133414.0,KTA30,annual,False
+KTA30C06,Surgical inpatients,2018,2018,IE0,Ireland,Number,133700.0,KTA30,annual,False
+KTA30C06,Surgical inpatients,2019,2019,IE0,Ireland,Number,131051.0,KTA30,annual,False
+KTA30C06,Surgical inpatients,2020,2020,IE0,Ireland,Number,111519.0,KTA30,annual,False
+KTA30C06,Surgical inpatients,2021,2021,IE0,Ireland,Number,119935.0,KTA30,annual,False
+KTA30C06,Surgical inpatients,2022,2022,IE0,Ireland,Number,122689.0,KTA30,annual,False
+KTA30C06,Surgical inpatients,2023,2023,IE0,Ireland,Number,131940.0,KTA30,annual,False
+KTA30C06,Surgical inpatients,2024,2024,IE0,Ireland,Number,138146.0,KTA30,annual,False
+KTA30C07,Daycase beds,2014,2014,IE0,Ireland,Number,2006.0,KTA30,annual,False
+KTA30C07,Daycase beds,2015,2015,IE0,Ireland,Number,2026.0,KTA30,annual,False
+KTA30C07,Daycase beds,2016,2016,IE0,Ireland,Number,2140.0,KTA30,annual,False
+KTA30C07,Daycase beds,2017,2017,IE0,Ireland,Number,2170.0,KTA30,annual,False
+KTA30C07,Daycase beds,2018,2018,IE0,Ireland,Number,2240.0,KTA30,annual,False
+KTA30C07,Daycase beds,2019,2019,IE0,Ireland,Number,2290.0,KTA30,annual,False
+KTA30C07,Daycase beds,2020,2020,IE0,Ireland,Number,2290.0,KTA30,annual,False
+KTA30C07,Daycase beds,2021,2021,IE0,Ireland,Number,2440.0,KTA30,annual,False
+KTA30C07,Daycase beds,2022,2022,IE0,Ireland,Number,2477.0,KTA30,annual,False
+KTA30C07,Daycase beds,2023,2023,IE0,Ireland,Number,2614.0,KTA30,annual,False
+KTA30C07,Daycase beds,2024,2024,IE0,Ireland,Number,2648.0,KTA30,annual,False
+KTA30C08,Daycases,2014,2014,IE0,Ireland,Number,960786.0,KTA30,annual,False
+KTA30C08,Daycases,2015,2015,IE0,Ireland,Number,1029860.0,KTA30,annual,False
+KTA30C08,Daycases,2016,2016,IE0,Ireland,Number,1060601.0,KTA30,annual,False
+KTA30C08,Daycases,2017,2017,IE0,Ireland,Number,1077014.0,KTA30,annual,False
+KTA30C08,Daycases,2018,2018,IE0,Ireland,Number,1086242.0,KTA30,annual,False
+KTA30C08,Daycases,2019,2019,IE0,Ireland,Number,1120630.0,KTA30,annual,False
+KTA30C08,Daycases,2020,2020,IE0,Ireland,Number,930176.0,KTA30,annual,False
+KTA30C08,Daycases,2021,2021,IE0,Ireland,Number,1027255.0,KTA30,annual,False
+KTA30C08,Daycases,2022,2022,IE0,Ireland,Number,1124411.0,KTA30,annual,False
+KTA30C08,Daycases,2023,2023,IE0,Ireland,Number,1206295.0,KTA30,annual,False
+KTA30C08,Daycases,2024,2024,IE0,Ireland,Number,1258276.0,KTA30,annual,False
+KTA30C09,Percentage of day cases in patients aged 65 years and over,2014,2014,IE0,Ireland,%,37.7,KTA30,annual,False
+KTA30C09,Percentage of day cases in patients aged 65 years and over,2015,2015,IE0,Ireland,%,38.7,KTA30,annual,False
+KTA30C09,Percentage of day cases in patients aged 65 years and over,2016,2016,IE0,Ireland,%,38.9,KTA30,annual,False
+KTA30C09,Percentage of day cases in patients aged 65 years and over,2017,2017,IE0,Ireland,%,39.4,KTA30,annual,False
+KTA30C09,Percentage of day cases in patients aged 65 years and over,2018,2018,IE0,Ireland,%,40.3,KTA30,annual,False
+KTA30C09,Percentage of day cases in patients aged 65 years and over,2019,2019,IE0,Ireland,%,41.0,KTA30,annual,False
+KTA30C09,Percentage of day cases in patients aged 65 years and over,2020,2020,IE0,Ireland,%,41.6,KTA30,annual,False
+KTA30C09,Percentage of day cases in patients aged 65 years and over,2021,2021,IE0,Ireland,%,41.8,KTA30,annual,False
+KTA30C09,Percentage of day cases in patients aged 65 years and over,2022,2022,IE0,Ireland,%,42.4,KTA30,annual,False
+KTA30C09,Percentage of day cases in patients aged 65 years and over,2023,2023,IE0,Ireland,%,41.7,KTA30,annual,False
+KTA30C09,Percentage of day cases in patients aged 65 years and over,2024,2024,IE0,Ireland,%,42.6,KTA30,annual,False
+KTA30C10,Surgical daycases,2014,2014,IE0,Ireland,Number,148765.0,KTA30,annual,False
+KTA30C10,Surgical daycases,2015,2015,IE0,Ireland,Number,153264.0,KTA30,annual,False
+KTA30C10,Surgical daycases,2016,2016,IE0,Ireland,Number,153848.0,KTA30,annual,False
+KTA30C10,Surgical daycases,2017,2017,IE0,Ireland,Number,160910.0,KTA30,annual,False
+KTA30C10,Surgical daycases,2018,2018,IE0,Ireland,Number,156314.0,KTA30,annual,False
+KTA30C10,Surgical daycases,2019,2019,IE0,Ireland,Number,159842.0,KTA30,annual,False
+KTA30C10,Surgical daycases,2020,2020,IE0,Ireland,Number,120838.0,KTA30,annual,False
+KTA30C10,Surgical daycases,2021,2021,IE0,Ireland,Number,142723.0,KTA30,annual,False
+KTA30C10,Surgical daycases,2022,2022,IE0,Ireland,Number,164560.0,KTA30,annual,False
+KTA30C10,Surgical daycases,2023,2023,IE0,Ireland,Number,182782.0,KTA30,annual,False
+KTA30C10,Surgical daycases,2024,2024,IE0,Ireland,Number,191196.0,KTA30,annual,False
+KTA30C11,Inpatients and Daycases,2014,2014,IE0,Ireland,Number,1588969.0,KTA30,annual,False
+KTA30C11,Inpatients and Daycases,2015,2015,IE0,Ireland,Number,1660417.0,KTA30,annual,False
+KTA30C11,Inpatients and Daycases,2016,2016,IE0,Ireland,Number,1701127.0,KTA30,annual,False
+KTA30C11,Inpatients and Daycases,2017,2017,IE0,Ireland,Number,1715424.0,KTA30,annual,False
+KTA30C11,Inpatients and Daycases,2018,2018,IE0,Ireland,Number,1733643.0,KTA30,annual,False
+KTA30C11,Inpatients and Daycases,2019,2019,IE0,Ireland,Number,1767534.0,KTA30,annual,False
+KTA30C11,Inpatients and Daycases,2020,2020,IE0,Ireland,Number,1497157.0,KTA30,annual,False
+KTA30C11,Inpatients and Daycases,2021,2021,IE0,Ireland,Number,1625241.0,KTA30,annual,False
+KTA30C11,Inpatients and Daycases,2022,2022,IE0,Ireland,Number,1737033.0,KTA30,annual,False
+KTA30C11,Inpatients and Daycases,2023,2023,IE0,Ireland,Number,1858945.0,KTA30,annual,False
+KTA30C11,Inpatients and Daycases,2024,2024,IE0,Ireland,Number,1955255.0,KTA30,annual,False
+KTA30C12,Day cases as a percentage of total discharges,2014,2014,IE0,Ireland,%,60.5,KTA30,annual,False
+KTA30C12,Day cases as a percentage of total discharges,2015,2015,IE0,Ireland,%,62.0,KTA30,annual,False
+KTA30C12,Day cases as a percentage of total discharges,2016,2016,IE0,Ireland,%,62.3,KTA30,annual,False
+KTA30C12,Day cases as a percentage of total discharges,2017,2017,IE0,Ireland,%,62.8,KTA30,annual,False
+KTA30C12,Day cases as a percentage of total discharges,2018,2018,IE0,Ireland,%,62.7,KTA30,annual,False
+KTA30C12,Day cases as a percentage of total discharges,2019,2019,IE0,Ireland,%,63.4,KTA30,annual,False
+KTA30C12,Day cases as a percentage of total discharges,2020,2020,IE0,Ireland,%,62.1,KTA30,annual,False
+KTA30C12,Day cases as a percentage of total discharges,2021,2021,IE0,Ireland,%,63.2,KTA30,annual,False
+KTA30C12,Day cases as a percentage of total discharges,2022,2022,IE0,Ireland,%,64.7,KTA30,annual,False
+KTA30C12,Day cases as a percentage of total discharges,2023,2023,IE0,Ireland,%,64.9,KTA30,annual,False
+KTA30C12,Day cases as a percentage of total discharges,2024,2024,IE0,Ireland,%,64.4,KTA30,annual,False
+KTA30C13,Emergency attendances,2014,2014,IE0,Ireland,Number,1218132.0,KTA30,annual,False
+KTA30C13,Emergency attendances,2015,2015,IE0,Ireland,Number,1232255.0,KTA30,annual,False
+KTA30C13,Emergency attendances,2016,2016,IE0,Ireland,Number,1296571.0,KTA30,annual,False
+KTA30C13,Emergency attendances,2017,2017,IE0,Ireland,Number,1318368.0,KTA30,annual,False
+KTA30C13,Emergency attendances,2018,2018,IE0,Ireland,Number,1323466.0,KTA30,annual,False
+KTA30C13,Emergency attendances,2019,2019,IE0,Ireland,Number,1362758.0,KTA30,annual,False
+KTA30C13,Emergency attendances,2020,2020,IE0,Ireland,Number,1151195.0,KTA30,annual,False
+KTA30C13,Emergency attendances,2021,2021,IE0,Ireland,Number,1297150.0,KTA30,annual,False
+KTA30C13,Emergency attendances,2022,2022,IE0,Ireland,Number,1468571.0,KTA30,annual,False
+KTA30C13,Emergency attendances,2023,2023,IE0,Ireland,Number,1479778.0,KTA30,annual,False
+KTA30C13,Emergency attendances,2024,2024,IE0,Ireland,Number,1577031.0,KTA30,annual,False
+KTA30C14,Outpatient attendances,2014,2014,IE0,Ireland,Number,3206056.0,KTA30,annual,False
+KTA30C14,Outpatient attendances,2015,2015,IE0,Ireland,Number,3298868.0,KTA30,annual,False
+KTA30C14,Outpatient attendances,2016,2016,IE0,Ireland,Number,3327526.0,KTA30,annual,False
+KTA30C14,Outpatient attendances,2017,2017,IE0,Ireland,Number,3287693.0,KTA30,annual,False
+KTA30C14,Outpatient attendances,2018,2018,IE0,Ireland,Number,3335855.0,KTA30,annual,False
+KTA30C14,Outpatient attendances,2019,2019,IE0,Ireland,Number,3354919.0,KTA30,annual,False
+KTA30C14,Outpatient attendances,2020,2020,IE0,Ireland,Number,3005518.0,KTA30,annual,False
+KTA30C14,Outpatient attendances,2021,2021,IE0,Ireland,Number,3243263.0,KTA30,annual,False
+KTA30C14,Outpatient attendances,2022,2022,IE0,Ireland,Number,3410687.0,KTA30,annual,False
+KTA30C14,Outpatient attendances,2023,2023,IE0,Ireland,Number,3654786.0,KTA30,annual,False
+KTA30C14,Outpatient attendances,2024,2024,IE0,Ireland,Number,3981080.0,KTA30,annual,False

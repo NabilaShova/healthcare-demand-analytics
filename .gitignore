@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+.venv/
+venv/
+.env
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+*.log
+
+# Data (keep structure; ignore downloads)
+data/raw/**
+!data/raw/.gitkeep
+data/processed/**
+!data/processed/.gitkeep
+!data/processed/samples/
+!data/processed/samples/**
+
+# Local outputs that may be regenerated
+reports/logs/**
+!reports/logs/.gitkeep
+# Keep committed figures and reports that document runs
+# reports/figures are committed intentionally for the dashboard evidence
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Streamlit
+.streamlit/secrets.toml
+
+# Notebooks checkpoints
+.ipynb_checkpoints/
+
+# virtual env already ignored; ensure playwright cache not committed
+.playwright/

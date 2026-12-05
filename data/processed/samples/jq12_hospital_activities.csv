@@ -1,0 +1,141 @@
+statistic,statistic_label,year_code,year,care_type,care_type_label,measure,measure_label,unit,value,flag,flag_label,source_table,frequency,break_flag
+HOSPACT,Hospital activities,2015,2015,INPATIENT,Inpatient Care (including curative care),DISCHARGES,Discharges,Number,647137.0,,,JQ12,annual,False
+HOSPACT,Hospital activities,2016,2016,INPATIENT,Inpatient Care (including curative care),DISCHARGES,Discharges,Number,656361.0,,,JQ12,annual,False
+HOSPACT,Hospital activities,2017,2017,INPATIENT,Inpatient Care (including curative care),DISCHARGES,Discharges,Number,653634.0,,,JQ12,annual,False
+HOSPACT,Hospital activities,2018,2018,INPATIENT,Inpatient Care (including curative care),DISCHARGES,Discharges,Number,663174.0,,,JQ12,annual,False
+HOSPACT,Hospital activities,2019,2019,INPATIENT,Inpatient Care (including curative care),DISCHARGES,Discharges,Number,662412.0,,,JQ12,annual,False
+HOSPACT,Hospital activities,2020,2020,INPATIENT,Inpatient Care (including curative care),DISCHARGES,Discharges,Number,659801.0,B,Break in series,JQ12,annual,True
+HOSPACT,Hospital activities,2021,2021,INPATIENT,Inpatient Care (including curative care),DISCHARGES,Discharges,Number,706563.0,,,JQ12,annual,False
+HOSPACT,Hospital activities,2022,2022,INPATIENT,Inpatient Care (including curative care),DISCHARGES,Discharges,Number,753821.0,,,JQ12,annual,False
+HOSPACT,Hospital activities,2015,2015,INPATIENT,Inpatient Care (including curative care),ALOS,Average length of stay,Days,6.05,,,JQ12,annual,False
+HOSPACT,Hospital activities,2016,2016,INPATIENT,Inpatient Care (including curative care),ALOS,Average length of stay,Days,6.0,,,JQ12,annual,False
+HOSPACT,Hospital activities,2017,2017,INPATIENT,Inpatient Care (including curative care),ALOS,Average length of stay,Days,6.08,,,JQ12,annual,False
+HOSPACT,Hospital activities,2018,2018,INPATIENT,Inpatient Care (including curative care),ALOS,Average length of stay,Days,6.12,,,JQ12,annual,False
+HOSPACT,Hospital activities,2019,2019,INPATIENT,Inpatient Care (including curative care),ALOS,Average length of stay,Days,6.16,,,JQ12,annual,False
+HOSPACT,Hospital activities,2020,2020,INPATIENT,Inpatient Care (including curative care),ALOS,Average length of stay,Days,5.95,B,Break in series,JQ12,annual,True
+HOSPACT,Hospital activities,2021,2021,INPATIENT,Inpatient Care (including curative care),ALOS,Average length of stay,Days,6.31,,,JQ12,annual,False
+HOSPACT,Hospital activities,2022,2022,INPATIENT,Inpatient Care (including curative care),ALOS,Average length of stay,Days,6.02,,,JQ12,annual,False
+HOSPACT,Hospital activities,2015,2015,CURATIVE,Curative (acute) Care,DISCHTOT,Discharges for total care,Number,640517.0,,,JQ12,annual,False
+HOSPACT,Hospital activities,2016,2016,CURATIVE,Curative (acute) Care,DISCHTOT,Discharges for total care,Number,650150.0,,,JQ12,annual,False
+HOSPACT,Hospital activities,2017,2017,CURATIVE,Curative (acute) Care,DISCHTOT,Discharges for total care,Number,647547.0,,,JQ12,annual,False
+HOSPACT,Hospital activities,2018,2018,CURATIVE,Curative (acute) Care,DISCHTOT,Discharges for total care,Number,656997.0,,,JQ12,annual,False
+HOSPACT,Hospital activities,2019,2019,CURATIVE,Curative (acute) Care,DISCHTOT,Discharges for total care,Number,656131.0,,,JQ12,annual,False
+HOSPACT,Hospital activities,2020,2020,CURATIVE,Curative (acute) Care,DISCHTOT,Discharges for total care,Number,659801.0,B,Break in series,JQ12,annual,True
+HOSPACT,Hospital activities,2021,2021,CURATIVE,Curative (acute) Care,DISCHTOT,Discharges for total care,Number,706563.0,,,JQ12,annual,False
+HOSPACT,Hospital activities,2022,2022,CURATIVE,Curative (acute) Care,DISCHTOT,Discharges for total care,Number,753821.0,,,JQ12,annual,False
+HOSPACT,Hospital activities,2015,2015,CURATIVE,Curative (acute) Care,DISCHSOM,Discharges for Somatic care,Number,622033.0,,,JQ12,annual,False
+HOSPACT,Hospital activities,2016,2016,CURATIVE,Curative (acute) Care,DISCHSOM,Discharges for Somatic care,Number,631224.0,,,JQ12,annual,False
+HOSPACT,Hospital activities,2017,2017,CURATIVE,Curative (acute) Care,DISCHSOM,Discharges for Somatic care,Number,628860.0,,,JQ12,annual,False
+HOSPACT,Hospital activities,2018,2018,CURATIVE,Curative (acute) Care,DISCHSOM,Discharges for Somatic care,Number,637711.0,,,JQ12,annual,False
+HOSPACT,Hospital activities,2019,2019,CURATIVE,Curative (acute) Care,DISCHSOM,Discharges for Somatic care,Number,636676.0,,,JQ12,annual,False
+HOSPACT,Hospital activities,2020,2020,CURATIVE,Curative (acute) Care,DISCHSOM,Discharges for Somatic care,Number,639993.0,B,Break in series,JQ12,annual,True
+HOSPACT,Hospital activities,2021,2021,CURATIVE,Curative (acute) Care,DISCHSOM,Discharges for Somatic care,Number,685923.0,,,JQ12,annual,False
+HOSPACT,Hospital activities,2022,2022,CURATIVE,Curative (acute) Care,DISCHSOM,Discharges for Somatic care,Number,734224.0,,,JQ12,annual,False
+HOSPACT,Hospital activities,2015,2015,CURATIVE,Curative (acute) Care,DISCHPSY,Discharges for Psychiartic care,Number,18484.0,,,JQ12,annual,False
+HOSPACT,Hospital activities,2016,2016,CURATIVE,Curative (acute) Care,DISCHPSY,Discharges for Psychiartic care,Number,18926.0,,,JQ12,annual,False
+HOSPACT,Hospital activities,2017,2017,CURATIVE,Curative (acute) Care,DISCHPSY,Discharges for Psychiartic care,Number,18687.0,,,JQ12,annual,False
+HOSPACT,Hospital activities,2018,2018,CURATIVE,Curative (acute) Care,DISCHPSY,Discharges for Psychiartic care,Number,19286.0,,,JQ12,annual,False
+HOSPACT,Hospital activities,2019,2019,CURATIVE,Curative (acute) Care,DISCHPSY,Discharges for Psychiartic care,Number,19455.0,,,JQ12,annual,False
+HOSPACT,Hospital activities,2020,2020,CURATIVE,Curative (acute) Care,DISCHPSY,Discharges for Psychiartic care,Number,19808.0,B,Break in series,JQ12,annual,True
+HOSPACT,Hospital activities,2021,2021,CURATIVE,Curative (acute) Care,DISCHPSY,Discharges for Psychiartic care,Number,20640.0,,,JQ12,annual,False
+HOSPACT,Hospital activities,2022,2022,CURATIVE,Curative (acute) Care,DISCHPSY,Discharges for Psychiartic care,Number,19597.0,,,JQ12,annual,False
+HOSPACT,Hospital activities,2015,2015,CURATIVE,Curative (acute) Care,BEDDAYTOT,Bed days for total care,Days,3738377.0,,,JQ12,annual,False
+HOSPACT,Hospital activities,2016,2016,CURATIVE,Curative (acute) Care,BEDDAYTOT,Bed days for total care,Days,3766952.0,,,JQ12,annual,False
+HOSPACT,Hospital activities,2017,2017,CURATIVE,Curative (acute) Care,BEDDAYTOT,Bed days for total care,Days,3805381.0,,,JQ12,annual,False
+HOSPACT,Hospital activities,2018,2018,CURATIVE,Curative (acute) Care,BEDDAYTOT,Bed days for total care,Days,3899212.0,,,JQ12,annual,False
+HOSPACT,Hospital activities,2019,2019,CURATIVE,Curative (acute) Care,BEDDAYTOT,Bed days for total care,Days,3917809.0,,,JQ12,annual,False
+HOSPACT,Hospital activities,2020,2020,CURATIVE,Curative (acute) Care,BEDDAYTOT,Bed days for total care,Days,3923555.0,B,Break in series,JQ12,annual,True
+HOSPACT,Hospital activities,2021,2021,CURATIVE,Curative (acute) Care,BEDDAYTOT,Bed days for total care,Days,4460798.0,,,JQ12,annual,False
+HOSPACT,Hospital activities,2022,2022,CURATIVE,Curative (acute) Care,BEDDAYTOT,Bed days for total care,Days,4534975.0,,,JQ12,annual,False
+HOSPACT,Hospital activities,2015,2015,CURATIVE,Curative (acute) Care,BEDDAYSOM,Bed days for Somatic care,Days,3380296.0,,,JQ12,annual,False
+HOSPACT,Hospital activities,2016,2016,CURATIVE,Curative (acute) Care,BEDDAYSOM,Bed days for Somatic care,Days,3402290.0,,,JQ12,annual,False
+HOSPACT,Hospital activities,2017,2017,CURATIVE,Curative (acute) Care,BEDDAYSOM,Bed days for Somatic care,Days,3438606.0,,,JQ12,annual,False
+HOSPACT,Hospital activities,2018,2018,CURATIVE,Curative (acute) Care,BEDDAYSOM,Bed days for Somatic care,Days,3529240.0,,,JQ12,annual,False
+HOSPACT,Hospital activities,2019,2019,CURATIVE,Curative (acute) Care,BEDDAYSOM,Bed days for Somatic care,Days,3534963.0,,,JQ12,annual,False
+HOSPACT,Hospital activities,2020,2020,CURATIVE,Curative (acute) Care,BEDDAYSOM,Bed days for Somatic care,Days,3574655.0,B,Break in series,JQ12,annual,True
+HOSPACT,Hospital activities,2021,2021,CURATIVE,Curative (acute) Care,BEDDAYSOM,Bed days for Somatic care,Days,4165500.0,,,JQ12,annual,False
+HOSPACT,Hospital activities,2022,2022,CURATIVE,Curative (acute) Care,BEDDAYSOM,Bed days for Somatic care,Days,4166371.0,,,JQ12,annual,False
+HOSPACT,Hospital activities,2015,2015,CURATIVE,Curative (acute) Care,BEDDAYPSY,Bed days for Psychatric care,Days,358081.0,,,JQ12,annual,False
+HOSPACT,Hospital activities,2016,2016,CURATIVE,Curative (acute) Care,BEDDAYPSY,Bed days for Psychatric care,Days,364662.0,,,JQ12,annual,False
+HOSPACT,Hospital activities,2017,2017,CURATIVE,Curative (acute) Care,BEDDAYPSY,Bed days for Psychatric care,Days,366775.0,,,JQ12,annual,False
+HOSPACT,Hospital activities,2018,2018,CURATIVE,Curative (acute) Care,BEDDAYPSY,Bed days for Psychatric care,Days,369972.0,,,JQ12,annual,False
+HOSPACT,Hospital activities,2019,2019,CURATIVE,Curative (acute) Care,BEDDAYPSY,Bed days for Psychatric care,Days,382846.0,,,JQ12,annual,False
+HOSPACT,Hospital activities,2020,2020,CURATIVE,Curative (acute) Care,BEDDAYPSY,Bed days for Psychatric care,Days,348900.0,B,Break in series,JQ12,annual,True
+HOSPACT,Hospital activities,2021,2021,CURATIVE,Curative (acute) Care,BEDDAYPSY,Bed days for Psychatric care,Days,295298.0,,,JQ12,annual,False
+HOSPACT,Hospital activities,2022,2022,CURATIVE,Curative (acute) Care,BEDDAYPSY,Bed days for Psychatric care,Days,368604.0,,,JQ12,annual,False
+HOSPACT,Hospital activities,2015,2015,CURATIVE,Curative (acute) Care,ALOSTOT,Average length of stay for total care,Days,5.8,,,JQ12,annual,False
+HOSPACT,Hospital activities,2016,2016,CURATIVE,Curative (acute) Care,ALOSTOT,Average length of stay for total care,Days,5.8,,,JQ12,annual,False
+HOSPACT,Hospital activities,2017,2017,CURATIVE,Curative (acute) Care,ALOSTOT,Average length of stay for total care,Days,5.9,,,JQ12,annual,False
+HOSPACT,Hospital activities,2018,2018,CURATIVE,Curative (acute) Care,ALOSTOT,Average length of stay for total care,Days,5.9,,,JQ12,annual,False
+HOSPACT,Hospital activities,2019,2019,CURATIVE,Curative (acute) Care,ALOSTOT,Average length of stay for total care,Days,6.0,,,JQ12,annual,False
+HOSPACT,Hospital activities,2020,2020,CURATIVE,Curative (acute) Care,ALOSTOT,Average length of stay for total care,Days,5.95,B,Break in series,JQ12,annual,True
+HOSPACT,Hospital activities,2021,2021,CURATIVE,Curative (acute) Care,ALOSTOT,Average length of stay for total care,Days,6.31,,,JQ12,annual,False
+HOSPACT,Hospital activities,2022,2022,CURATIVE,Curative (acute) Care,ALOSTOT,Average length of stay for total care,Days,6.02,,,JQ12,annual,False
+HOSPACT,Hospital activities,2015,2015,CURATIVE,Curative (acute) Care,ALOSSOM,Average length of stay for Somatic care,Days,5.4,,,JQ12,annual,False
+HOSPACT,Hospital activities,2016,2016,CURATIVE,Curative (acute) Care,ALOSSOM,Average length of stay for Somatic care,Days,5.4,,,JQ12,annual,False
+HOSPACT,Hospital activities,2017,2017,CURATIVE,Curative (acute) Care,ALOSSOM,Average length of stay for Somatic care,Days,5.5,,,JQ12,annual,False
+HOSPACT,Hospital activities,2018,2018,CURATIVE,Curative (acute) Care,ALOSSOM,Average length of stay for Somatic care,Days,5.5,,,JQ12,annual,False
+HOSPACT,Hospital activities,2019,2019,CURATIVE,Curative (acute) Care,ALOSSOM,Average length of stay for Somatic care,Days,5.6,,,JQ12,annual,False
+HOSPACT,Hospital activities,2020,2020,CURATIVE,Curative (acute) Care,ALOSSOM,Average length of stay for Somatic care,Days,5.59,B,Break in series,JQ12,annual,True
+HOSPACT,Hospital activities,2021,2021,CURATIVE,Curative (acute) Care,ALOSSOM,Average length of stay for Somatic care,Days,6.07,,,JQ12,annual,False
+HOSPACT,Hospital activities,2022,2022,CURATIVE,Curative (acute) Care,ALOSSOM,Average length of stay for Somatic care,Days,5.67,,,JQ12,annual,False
+HOSPACT,Hospital activities,2015,2015,CURATIVE,Curative (acute) Care,ALOSPSY,Average length of stay for Psychatric care,Days,19.4,,,JQ12,annual,False
+HOSPACT,Hospital activities,2016,2016,CURATIVE,Curative (acute) Care,ALOSPSY,Average length of stay for Psychatric care,Days,19.3,,,JQ12,annual,False
+HOSPACT,Hospital activities,2017,2017,CURATIVE,Curative (acute) Care,ALOSPSY,Average length of stay for Psychatric care,Days,19.6,,,JQ12,annual,False
+HOSPACT,Hospital activities,2018,2018,CURATIVE,Curative (acute) Care,ALOSPSY,Average length of stay for Psychatric care,Days,19.2,,,JQ12,annual,False
+HOSPACT,Hospital activities,2019,2019,CURATIVE,Curative (acute) Care,ALOSPSY,Average length of stay for Psychatric care,Days,19.7,,,JQ12,annual,False
+HOSPACT,Hospital activities,2020,2020,CURATIVE,Curative (acute) Care,ALOSPSY,Average length of stay for Psychatric care,Days,17.61,B,Break in series,JQ12,annual,True
+HOSPACT,Hospital activities,2021,2021,CURATIVE,Curative (acute) Care,ALOSPSY,Average length of stay for Psychatric care,Days,14.31,,,JQ12,annual,False
+HOSPACT,Hospital activities,2022,2022,CURATIVE,Curative (acute) Care,ALOSPSY,Average length of stay for Psychatric care,Days,18.81,,,JQ12,annual,False
+HOSPACT,Hospital activities,2015,2015,CURATIVE,Curative (acute) Care,OCCRTTOT,Occupancy rate for total care,Percent,89.9,,,JQ12,annual,False
+HOSPACT,Hospital activities,2016,2016,CURATIVE,Curative (acute) Care,OCCRTTOT,Occupancy rate for total care,Percent,89.6,,,JQ12,annual,False
+HOSPACT,Hospital activities,2017,2017,CURATIVE,Curative (acute) Care,OCCRTTOT,Occupancy rate for total care,Percent,89.8,,,JQ12,annual,False
+HOSPACT,Hospital activities,2018,2018,CURATIVE,Curative (acute) Care,OCCRTTOT,Occupancy rate for total care,Percent,90.7,,,JQ12,annual,False
+HOSPACT,Hospital activities,2019,2019,CURATIVE,Curative (acute) Care,OCCRTTOT,Occupancy rate for total care,Percent,89.9,,,JQ12,annual,False
+HOSPACT,Hospital activities,2020,2020,CURATIVE,Curative (acute) Care,OCCRTTOT,Occupancy rate for total care,Percent,75.51,B,Break in series,JQ12,annual,True
+HOSPACT,Hospital activities,2021,2021,CURATIVE,Curative (acute) Care,OCCRTTOT,Occupancy rate for total care,Percent,84.57,,,JQ12,annual,False
+HOSPACT,Hospital activities,2022,2022,CURATIVE,Curative (acute) Care,OCCRTTOT,Occupancy rate for total care,Percent,82.78,,,JQ12,annual,False
+HOSPACT,Hospital activities,2015,2015,CURATIVE,Curative (acute) Care,OCCRTSOM,Occupancy rate for Somatic care,Percent,88.4,,,JQ12,annual,False
+HOSPACT,Hospital activities,2016,2016,CURATIVE,Curative (acute) Care,OCCRTSOM,Occupancy rate for Somatic care,Percent,88.0,,,JQ12,annual,False
+HOSPACT,Hospital activities,2017,2017,CURATIVE,Curative (acute) Care,OCCRTSOM,Occupancy rate for Somatic care,Percent,88.3,,,JQ12,annual,False
+HOSPACT,Hospital activities,2018,2018,CURATIVE,Curative (acute) Care,OCCRTSOM,Occupancy rate for Somatic care,Percent,89.1,,,JQ12,annual,False
+HOSPACT,Hospital activities,2019,2019,CURATIVE,Curative (acute) Care,OCCRTSOM,Occupancy rate for Somatic care,Percent,88.8,,,JQ12,annual,False
+HOSPACT,Hospital activities,2020,2020,CURATIVE,Curative (acute) Care,OCCRTSOM,Occupancy rate for Somatic care,Percent,77.47,B,Break in series,JQ12,annual,True
+HOSPACT,Hospital activities,2021,2021,CURATIVE,Curative (acute) Care,OCCRTSOM,Occupancy rate for Somatic care,Percent,88.91,,,JQ12,annual,False
+HOSPACT,Hospital activities,2022,2022,CURATIVE,Curative (acute) Care,OCCRTSOM,Occupancy rate for Somatic care,Percent,85.67,,,JQ12,annual,False
+HOSPACT,Hospital activities,2015,2015,CURATIVE,Curative (acute) Care,OCCRTPSY,Occupancy rate for Psychiatric care,Percent,79.9,,,JQ12,annual,False
+HOSPACT,Hospital activities,2016,2016,CURATIVE,Curative (acute) Care,OCCRTPSY,Occupancy rate for Psychiatric care,Percent,78.3,,,JQ12,annual,False
+HOSPACT,Hospital activities,2017,2017,CURATIVE,Curative (acute) Care,OCCRTPSY,Occupancy rate for Psychiatric care,Percent,76.8,,,JQ12,annual,False
+HOSPACT,Hospital activities,2018,2018,CURATIVE,Curative (acute) Care,OCCRTPSY,Occupancy rate for Psychiatric care,Percent,76.0,,,JQ12,annual,False
+HOSPACT,Hospital activities,2019,2019,CURATIVE,Curative (acute) Care,OCCRTPSY,Occupancy rate for Psychiatric care,Percent,77.8,,,JQ12,annual,False
+HOSPACT,Hospital activities,2020,2020,CURATIVE,Curative (acute) Care,OCCRTPSY,Occupancy rate for Psychiatric care,Percent,59.97,B,Break in series,JQ12,annual,True
+HOSPACT,Hospital activities,2021,2021,CURATIVE,Curative (acute) Care,OCCRTPSY,Occupancy rate for Psychiatric care,Percent,50.09,,,JQ12,annual,False
+HOSPACT,Hospital activities,2022,2022,CURATIVE,Curative (acute) Care,OCCRTPSY,Occupancy rate for Psychiatric care,Percent,59.93,,,JQ12,annual,False
+HOSPACT,Hospital activities,2023,2023,INPATIENT,Inpatient Care (including curative care),DISCHARGES,Discharges,Number,812545.0,,,JQ12,annual,False
+HOSPACT,Hospital activities,2023,2023,INPATIENT,Inpatient Care (including curative care),ALOS,Average length of stay,Days,6.0,,,JQ12,annual,False
+HOSPACT,Hospital activities,2023,2023,CURATIVE,Curative (acute) Care,DISCHTOT,Discharges for total care,Number,812545.0,,,JQ12,annual,False
+HOSPACT,Hospital activities,2023,2023,CURATIVE,Curative (acute) Care,DISCHSOM,Discharges for Somatic care,Number,792184.0,,,JQ12,annual,False
+HOSPACT,Hospital activities,2023,2023,CURATIVE,Curative (acute) Care,DISCHPSY,Discharges for Psychiartic care,Number,20361.0,,,JQ12,annual,False
+HOSPACT,Hospital activities,2023,2023,CURATIVE,Curative (acute) Care,BEDDAYTOT,Bed days for total care,Days,4877069.0,,,JQ12,annual,False
+HOSPACT,Hospital activities,2023,2023,CURATIVE,Curative (acute) Care,BEDDAYSOM,Bed days for Somatic care,Days,4441235.0,,,JQ12,annual,False
+HOSPACT,Hospital activities,2023,2023,CURATIVE,Curative (acute) Care,BEDDAYPSY,Bed days for Psychatric care,Days,435834.0,,,JQ12,annual,False
+HOSPACT,Hospital activities,2023,2023,CURATIVE,Curative (acute) Care,ALOSTOT,Average length of stay for total care,Days,6.0,,,JQ12,annual,False
+HOSPACT,Hospital activities,2023,2023,CURATIVE,Curative (acute) Care,ALOSSOM,Average length of stay for Somatic care,Days,5.61,,,JQ12,annual,False
+HOSPACT,Hospital activities,2023,2023,CURATIVE,Curative (acute) Care,ALOSPSY,Average length of stay for Psychatric care,Days,21.41,,,JQ12,annual,False
+HOSPACT,Hospital activities,2023,2023,CURATIVE,Curative (acute) Care,OCCRTTOT,Occupancy rate for total care,Percent,86.96,,,JQ12,annual,False
+HOSPACT,Hospital activities,2023,2023,CURATIVE,Curative (acute) Care,OCCRTSOM,Occupancy rate for Somatic care,Percent,88.61,,,JQ12,annual,False
+HOSPACT,Hospital activities,2023,2023,CURATIVE,Curative (acute) Care,OCCRTPSY,Occupancy rate for Psychiatric care,Percent,73.08,,,JQ12,annual,False
+HOSPACT,Hospital activities,2024,2024,INPATIENT,Inpatient Care (including curative care),DISCHARGES,Discharges,Number,872822.0,,,JQ12,annual,False
+HOSPACT,Hospital activities,2024,2024,INPATIENT,Inpatient Care (including curative care),ALOS,Average length of stay,Days,5.78,,,JQ12,annual,False
+HOSPACT,Hospital activities,2024,2024,CURATIVE,Curative (acute) Care,DISCHTOT,Discharges for total care,Number,872822.0,,,JQ12,annual,False
+HOSPACT,Hospital activities,2024,2024,CURATIVE,Curative (acute) Care,DISCHSOM,Discharges for Somatic care,Number,851348.0,,,JQ12,annual,False
+HOSPACT,Hospital activities,2024,2024,CURATIVE,Curative (acute) Care,DISCHPSY,Discharges for Psychiartic care,Number,21474.0,,,JQ12,annual,False
+HOSPACT,Hospital activities,2024,2024,CURATIVE,Curative (acute) Care,BEDDAYTOT,Bed days for total care,Days,5048575.0,,,JQ12,annual,False
+HOSPACT,Hospital activities,2024,2024,CURATIVE,Curative (acute) Care,BEDDAYSOM,Bed days for Somatic care,Days,4600842.0,,,JQ12,annual,False
+HOSPACT,Hospital activities,2024,2024,CURATIVE,Curative (acute) Care,BEDDAYPSY,Bed days for Psychatric care,Days,447733.0,,,JQ12,annual,False
+HOSPACT,Hospital activities,2024,2024,CURATIVE,Curative (acute) Care,ALOSTOT,Average length of stay for total care,Days,5.78,,,JQ12,annual,False
+HOSPACT,Hospital activities,2024,2024,CURATIVE,Curative (acute) Care,ALOSSOM,Average length of stay for Somatic care,Days,5.4,,,JQ12,annual,False
+HOSPACT,Hospital activities,2024,2024,CURATIVE,Curative (acute) Care,ALOSPSY,Average length of stay for Psychatric care,Days,20.85,,,JQ12,annual,False
+HOSPACT,Hospital activities,2024,2024,CURATIVE,Curative (acute) Care,OCCRTTOT,Occupancy rate for total care,Percent,87.63,,,JQ12,annual,False
+HOSPACT,Hospital activities,2024,2024,CURATIVE,Curative (acute) Care,OCCRTSOM,Occupancy rate for Somatic care,Percent,89.79,,,JQ12,annual,False
+HOSPACT,Hospital activities,2024,2024,CURATIVE,Curative (acute) Care,OCCRTPSY,Occupancy rate for Psychiatric care,Percent,70.3,,,JQ12,annual,False

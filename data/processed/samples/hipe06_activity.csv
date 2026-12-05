@@ -1,0 +1,31 @@
+measure_code,measure_label,TLIST(A1),year,C04054V04616,Inpatient,unit,value,segment,source_table,frequency,break_flag
+HIPE06C01,Number of discharges,2015,2015,10,Inpatient,Number,634206.0,Inpatient,HIPE06,annual,False
+HIPE06C01,Number of discharges,2016,2016,10,Inpatient,Number,643850.0,Inpatient,HIPE06,annual,False
+HIPE06C01,Number of discharges,2017,2017,10,Inpatient,Number,641509.0,Inpatient,HIPE06,annual,False
+HIPE06C01,Number of discharges,2018,2018,10,Inpatient,Number,650900.0,Inpatient,HIPE06,annual,False
+HIPE06C01,Number of discharges,2019,2019,10,Inpatient,Number,650347.0,Inpatient,HIPE06,annual,False
+HIPE06C01,Number of discharges,2020,2020,10,Inpatient,Number,569563.0,Inpatient,HIPE06,annual,False
+HIPE06C01,Number of discharges,2021,2021,10,Inpatient,Number,600483.0,Inpatient,HIPE06,annual,False
+HIPE06C01,Number of discharges,2022,2022,10,Inpatient,Number,615150.0,Inpatient,HIPE06,annual,False
+HIPE06C01,Number of discharges,2023,2023,10,Inpatient,Number,655671.0,Inpatient,HIPE06,annual,False
+HIPE06C01,Number of discharges,2024,2024,10,Inpatient,Number,700599.0,Inpatient,HIPE06,annual,False
+HIPE06C02,Average length of stay,2015,2015,10,Inpatient,Days,5.6,Inpatient,HIPE06,annual,False
+HIPE06C02,Average length of stay,2016,2016,10,Inpatient,Days,5.6,Inpatient,HIPE06,annual,False
+HIPE06C02,Average length of stay,2017,2017,10,Inpatient,Days,5.6,Inpatient,HIPE06,annual,False
+HIPE06C02,Average length of stay,2018,2018,10,Inpatient,Days,5.7,Inpatient,HIPE06,annual,False
+HIPE06C02,Average length of stay,2019,2019,10,Inpatient,Days,5.7,Inpatient,HIPE06,annual,False
+HIPE06C02,Average length of stay,2020,2020,10,Inpatient,Days,5.8,Inpatient,HIPE06,annual,False
+HIPE06C02,Average length of stay,2021,2021,10,Inpatient,Days,5.7,Inpatient,HIPE06,annual,False
+HIPE06C02,Average length of stay,2022,2022,10,Inpatient,Days,6.1,Inpatient,HIPE06,annual,False
+HIPE06C02,Average length of stay,2023,2023,10,Inpatient,Days,6.1,Inpatient,HIPE06,annual,False
+HIPE06C02,Average length of stay,2024,2024,10,Inpatient,Days,5.9,Inpatient,HIPE06,annual,False
+HIPE06C03,Number of bed days,2015,2015,10,Inpatient,Number,3564059.0,Inpatient,HIPE06,annual,False
+HIPE06C03,Number of bed days,2016,2016,10,Inpatient,Number,3589382.0,Inpatient,HIPE06,annual,False
+HIPE06C03,Number of bed days,2017,2017,10,Inpatient,Number,3618249.0,Inpatient,HIPE06,annual,False
+HIPE06C03,Number of bed days,2018,2018,10,Inpatient,Number,3711417.0,Inpatient,HIPE06,annual,False
+HIPE06C03,Number of bed days,2019,2019,10,Inpatient,Number,3727639.0,Inpatient,HIPE06,annual,False
+HIPE06C03,Number of bed days,2020,2020,10,Inpatient,Number,3282323.0,Inpatient,HIPE06,annual,False
+HIPE06C03,Number of bed days,2021,2021,10,Inpatient,Number,3439323.0,Inpatient,HIPE06,annual,False
+HIPE06C03,Number of bed days,2022,2022,10,Inpatient,Number,3747471.0,Inpatient,HIPE06,annual,False
+HIPE06C03,Number of bed days,2023,2023,10,Inpatient,Number,3987740.0,Inpatient,HIPE06,annual,False
+HIPE06C03,Number of bed days,2024,2024,10,Inpatient,Number,4145643.0,Inpatient,HIPE06,annual,False

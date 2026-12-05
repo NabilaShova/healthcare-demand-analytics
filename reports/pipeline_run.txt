@@ -1,0 +1,31 @@
+2026-12-05 00:14:01,652 INFO root: === Ingest ===
+2026-12-05 00:14:01,655 INFO src.ingestion.download: Downloading https://www.ntpf.ie/app/uploads/2024/10/OpenData_OPNational01_2021-1.csv
+2026-12-05 00:14:02,109 INFO src.ingestion.download: Downloading https://www.ntpf.ie/app/uploads/2024/10/OpenData_OPNational01_2022.csv
+2026-12-05 00:14:02,565 INFO src.ingestion.download: Downloading https://www.ntpf.ie/app/uploads/2024/10/OpenData_OPNational01_2023-2.csv
+2026-12-05 00:14:03,015 INFO src.ingestion.download: Downloading https://www.ntpf.ie/app/uploads/2025/01/OpenData_OPNational01_2024-1.csv
+2026-12-05 00:14:03,468 INFO src.ingestion.download: Downloading https://www.ntpf.ie/app/uploads/2026/01/OpenData_OPNational01_2025.csv
+2026-12-05 00:14:03,925 INFO src.ingestion.download: Downloading https://www.ntpf.ie/app/uploads/2026/11/OpenData_OPNational01_2026.csv
+2026-12-05 00:14:04,377 INFO src.ingestion.download: Downloading https://www.ntpf.ie/app/uploads/2026/01/OpenData_OPNational02_2025.csv
+2026-12-05 00:14:04,832 INFO src.ingestion.download: Downloading https://www.ntpf.ie/app/uploads/2026/01/OpenData_IPDCNational01_2025.csv
+2026-12-05 00:14:05,287 INFO src.ingestion.download: Downloading https://www.ntpf.ie/app/uploads/2026/11/OpenData_IPDCNational01_2026.csv
+2026-12-05 00:14:07,066 INFO src.ingestion.download: Wrote ingest manifest /agent/healthcare-demand-analytics/reports/logs/ingest_manifest_20261205.json (13 files)
+2026-12-05 00:14:07,066 INFO root: === Clean NTPF ===
+2026-12-05 00:14:07,141 INFO src.cleaning.ntpf: OP hospital rows=5049 national rows=198 months(All)=66 missing=1
+2026-12-05 00:14:07,168 INFO src.cleaning.ntpf: IPDC hospital rows=1587 national rows=66 months(All)=22 missing=0
+2026-12-05 00:14:07,168 INFO root: === Clean activity ===
+2026-12-05 00:14:07,181 INFO src.cleaning.activity: HIPE03 rows=30 years=[2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024]
+2026-12-05 00:14:07,184 INFO src.cleaning.activity: HIPE06 rows=30 years=[2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024]
+2026-12-05 00:14:07,185 INFO src.cleaning.activity: JQ12 rows=140; KTA30 rows=154
+2026-12-05 00:14:07,185 INFO root: === Forecast ===
+2026-12-05 00:14:07,199 INFO src.forecasting.models: Series months=67 (non-null=66); train=45 val=12 test=10
+/agent/healthcare-demand-analytics/.venv/lib/python3.12/site-packages/statsmodels/tsa/statespace/sarimax.py:1022: EstimationWarning: Too few observations to estimate starting parameters for seasonal ARMA. All parameters except for variances will be set to zeros.
+  self._conditional_sum_squares(
+/agent/healthcare-demand-analytics/.venv/lib/python3.12/site-packages/statsmodels/tsa/statespace/mlemodel.py:737: ConvergenceWarning: Maximum Likelihood optimization failed to converge. Check mle_retvals
+  mlefit = super().fit(
+2026-12-05 00:14:08,466 INFO root: === Load PostgreSQL ===
+2026-12-05 00:14:09,901 INFO src.load_db: Loaded waiting_rows=6900 activity_rows=354 run_id=1
+2026-12-05 00:14:09,901 INFO root: === Figures ===
+2026-12-05 00:14:10,467 INFO src.visualization.plots: Wrote 5 figures
+2026-12-05 00:14:10,467 INFO root: === Quality report ===
+2026-12-05 00:14:10,486 INFO src.analysis.quality: Wrote /agent/healthcare-demand-analytics/reports/data_quality_report.json and /agent/healthcare-demand-analytics/reports/data_quality_report.md
+2026-12-05 00:14:10,486 INFO root: Pipeline complete

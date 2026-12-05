@@ -1,0 +1,76 @@
+# Official public open-data sources. Do not invent URLs.
+# Licences and attribution must be preserved in provenance docs.
+
+ntpf:
+  name: National Treatment Purchase Fund Open Data Waiting Lists
+  landing_page: https://www.ntpf.ie/waiting-list-data/open-data/
+  licence: Re-use of Public Sector Information Regulations 2005 (S.I. 279 of 2005)
+  licence_url: https://www.ntpf.ie/information-re-use/
+  attribution: "National Treatment Purchase Fund (NTPF)"
+  # Year-packaged CSV files (verified Dec 2026). Update when NTPF republishes.
+  files:
+    - care_type: OP
+      grain: hospital
+      year: 2021
+      url: https://www.ntpf.ie/app/uploads/2024/10/OpenData_OPNational01_2021-1.csv
+    - care_type: OP
+      grain: hospital
+      year: 2022
+      url: https://www.ntpf.ie/app/uploads/2024/10/OpenData_OPNational01_2022.csv
+    - care_type: OP
+      grain: hospital
+      year: 2023
+      url: https://www.ntpf.ie/app/uploads/2024/10/OpenData_OPNational01_2023-2.csv
+    - care_type: OP
+      grain: hospital
+      year: 2024
+      url: https://www.ntpf.ie/app/uploads/2025/01/OpenData_OPNational01_2024-1.csv
+    - care_type: OP
+      grain: hospital
+      year: 2025
+      url: https://www.ntpf.ie/app/uploads/2026/01/OpenData_OPNational01_2025.csv
+    - care_type: OP
+      grain: hospital
+      year: 2026
+      url: https://www.ntpf.ie/app/uploads/2026/11/OpenData_OPNational01_2026.csv
+    - care_type: OP
+      grain: specialty
+      year: 2025
+      url: https://www.ntpf.ie/app/uploads/2026/01/OpenData_OPNational02_2025.csv
+    - care_type: IPDC
+      grain: hospital
+      year: 2025
+      url: https://www.ntpf.ie/app/uploads/2026/01/OpenData_IPDCNational01_2025.csv
+    - care_type: IPDC
+      grain: hospital
+      year: 2026
+      url: https://www.ntpf.ie/app/uploads/2026/11/OpenData_IPDCNational01_2026.csv
+
+jq12:
+  name: JQ12 Hospital Activities
+  landing_page: https://data.gov.ie/dataset/jq12-hospital-activities
+  licence: Creative Commons Attribution 4.0
+  licence_url: https://creativecommons.org/licenses/by/4.0/
+  attribution: "Department of Health (Ireland)"
+  url: https://assets.gov.ie/static/documents/e8447b71/JQ12_-_Hospital_Activities.csv
+  metadata_url: https://assets.gov.ie/static/documents/a64006dc/JQ12_-Metadata_Document.pdf
+
+cso_pxstat:
+  base: https://ws.cso.ie/public/api.restful/PxStat.Data.Cube_API.ReadDataset
+  licence: Creative Commons Attribution 4.0
+  tables:
+    - code: KTA30
+      name: Public acute hospital summary statistics
+      publisher: Department of Health
+      landing_page: https://data.gov.ie/dataset/kta30-public-acute-hospital-summary-statistics
+      formats: [CSV, JSON-stat/2.0]
+    - code: HIPE03
+      name: Hospital Discharges (inpatient/daycase)
+      publisher: Health Service Executive
+      landing_page: https://data.gov.ie/dataset/hipe03-hospital-discharges
+      formats: [CSV, JSON-stat/2.0]
+    - code: HIPE06
+      name: Number of Bed Days
+      publisher: Health Service Executive
+      landing_page: https://data.gov.ie/dataset/hipe06-number-of-bed-days
+      formats: [CSV, JSON-stat/2.0]

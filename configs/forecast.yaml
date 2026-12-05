@@ -1,0 +1,37 @@
+# Chronological forecasting configuration for NTPF monthly national waiting lists.
+target:
+  care_type: OP
+  grain: hospital  # national total is summed across hospitals
+  metric: total_waiting
+  adult_child: All  # Adult + Child
+
+splits:
+  # Inclusive month starts (YYYY-MM). Adjusted at runtime if data ends earlier.
+  train_end: "2024-12"
+  validation_end: "2025-12"
+  # Test = months after validation_end through latest available
+
+horizon_months: 3
+
+models:
+  seasonal_naive:
+    enabled: true
+    season_length: 12
+  moving_average:
+    enabled: true
+    window: 3
+  ets:
+    enabled: true
+  sarima:
+    enabled: true
+    order: [1, 1, 1]
+    seasonal_order: [0, 1, 1, 12]
+  random_forest:
+    # Enabled only when enough training months exist (>= 36) for lag features.
+    enabled: true
+    min_train_months: 36
+    n_estimators: 200
+    max_depth: 6
+    lags: [1, 2, 3, 12]
+
+metrics: [mae, rmse, mape]

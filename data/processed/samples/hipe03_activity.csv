@@ -1,0 +1,31 @@
+measure_code,measure_label,TLIST(A1),year,C04054V04616,Inpatient/ Daycase,unit,value,segment,source_table,frequency,break_flag
+HIPE03C01,Total Discharges,2015,2015,-,All inpatient and daycases,Number,1664066,All inpatient and daycases,HIPE03,annual,False
+HIPE03C01,Total Discharges,2015,2015,10,Inpatient,Number,634206,Inpatient,HIPE03,annual,False
+HIPE03C01,Total Discharges,2015,2015,20,Daycases,Number,1029860,Daycases,HIPE03,annual,False
+HIPE03C01,Total Discharges,2016,2016,-,All inpatient and daycases,Number,1704452,All inpatient and daycases,HIPE03,annual,False
+HIPE03C01,Total Discharges,2016,2016,10,Inpatient,Number,643850,Inpatient,HIPE03,annual,False
+HIPE03C01,Total Discharges,2016,2016,20,Daycases,Number,1060602,Daycases,HIPE03,annual,False
+HIPE03C01,Total Discharges,2017,2017,-,All inpatient and daycases,Number,1718523,All inpatient and daycases,HIPE03,annual,False
+HIPE03C01,Total Discharges,2017,2017,10,Inpatient,Number,641509,Inpatient,HIPE03,annual,False
+HIPE03C01,Total Discharges,2017,2017,20,Daycases,Number,1077014,Daycases,HIPE03,annual,False
+HIPE03C01,Total Discharges,2018,2018,-,All inpatient and daycases,Number,1737212,All inpatient and daycases,HIPE03,annual,False
+HIPE03C01,Total Discharges,2018,2018,10,Inpatient,Number,650900,Inpatient,HIPE03,annual,False
+HIPE03C01,Total Discharges,2018,2018,20,Daycases,Number,1086312,Daycases,HIPE03,annual,False
+HIPE03C01,Total Discharges,2019,2019,-,All inpatient and daycases,Number,1771022,All inpatient and daycases,HIPE03,annual,False
+HIPE03C01,Total Discharges,2019,2019,10,Inpatient,Number,650347,Inpatient,HIPE03,annual,False
+HIPE03C01,Total Discharges,2019,2019,20,Daycases,Number,1120675,Daycases,HIPE03,annual,False
+HIPE03C01,Total Discharges,2020,2020,-,All inpatient and daycases,Number,1499945,All inpatient and daycases,HIPE03,annual,False
+HIPE03C01,Total Discharges,2020,2020,10,Inpatient,Number,569563,Inpatient,HIPE03,annual,False
+HIPE03C01,Total Discharges,2020,2020,20,Daycases,Number,930382,Daycases,HIPE03,annual,False
+HIPE03C01,Total Discharges,2021,2021,-,All inpatient and daycases,Number,1627914,All inpatient and daycases,HIPE03,annual,False
+HIPE03C01,Total Discharges,2021,2021,10,Inpatient,Number,600483,Inpatient,HIPE03,annual,False
+HIPE03C01,Total Discharges,2021,2021,20,Daycases,Number,1027431,Daycases,HIPE03,annual,False
+HIPE03C01,Total Discharges,2022,2022,-,All inpatient and daycases,Number,1739724,All inpatient and daycases,HIPE03,annual,False
+HIPE03C01,Total Discharges,2022,2022,10,Inpatient,Number,615150,Inpatient,HIPE03,annual,False
+HIPE03C01,Total Discharges,2022,2022,20,Daycases,Number,1124574,Daycases,HIPE03,annual,False
+HIPE03C01,Total Discharges,2023,2023,-,All inpatient and daycases,Number,1862125,All inpatient and daycases,HIPE03,annual,False
+HIPE03C01,Total Discharges,2023,2023,10,Inpatient,Number,655671,Inpatient,HIPE03,annual,False
+HIPE03C01,Total Discharges,2023,2023,20,Daycases,Number,1206454,Daycases,HIPE03,annual,False
+HIPE03C01,Total Discharges,2024,2024,-,All inpatient and daycases,Number,1959166,All inpatient and daycases,HIPE03,annual,False
+HIPE03C01,Total Discharges,2024,2024,10,Inpatient,Number,700599,Inpatient,HIPE03,annual,False
+HIPE03C01,Total Discharges,2024,2024,20,Daycases,Number,1258567,Daycases,HIPE03,annual,False
