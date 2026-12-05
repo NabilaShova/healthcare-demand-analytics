@@ -37,6 +37,9 @@ _STYLE = """
 html, body, [data-testid="stAppViewContainer"], [data-testid="stHeader"] {
     background: #f6f8fa;
 }
+div[data-testid="stMainBlockContainer"].block-container {
+    padding-top: 4.8rem;
+}
 section[data-testid="stSidebar"] {
     background: #f6f8fa;
     border-right: 1px solid #d0d7de;
