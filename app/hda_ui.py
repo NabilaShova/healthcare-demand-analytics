@@ -10,7 +10,13 @@ import streamlit as st
 
 ICON = Path(__file__).resolve().parent / "assets" / "favicon.png"
 
-COLORWAY = ["#0B6E6A", "#C4493A", "#D89A04", "#3D5A80", "#6E4B86", "#2F6F4E", "#8C4A32"]
+ACCENT = "#0f766e"
+TEXT = "#1f2328"
+MUTED = "#656d76"
+LINE = "#d0d7de"
+PANEL = "#f6f8fa"
+
+COLORWAY = ["#0f766e", "#94a3b8", "#c4493a", "#d89a04", "#475569", "#4c9a96", "#2563eb"]
 
 BAND_LABELS = {
     "waiting_0_6": "0–6 months",
@@ -19,29 +25,56 @@ BAND_LABELS = {
     "waiting_18_plus": "18+ months",
 }
 BAND_COLORS = {
-    "0–6 months": "#0B6E6A",
-    "6–12 months": "#4C9A96",
-    "12–18 months": "#D89A04",
-    "18+ months": "#C4493A",
+    "0–6 months": "#0f766e",
+    "6–12 months": "#4c9a96",
+    "12–18 months": "#d89a04",
+    "18+ months": "#c4493a",
 }
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
 _STYLE = """
 <style>
+html, body, [data-testid="stAppViewContainer"], [data-testid="stHeader"] {
+    background: #f6f8fa;
+}
+section[data-testid="stSidebar"] {
+    background: #f6f8fa;
+    border-right: 1px solid #d0d7de;
+}
+h1, h2, h3 {
+    color: #1f2328;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+}
+h1 { font-size: 1.55rem; padding-bottom: 0; }
+[data-testid="stCaptionContainer"] { color: #656d76; }
 div[data-testid="stMetric"] {
-    background: rgba(255, 255, 255, 0.82);
-    border: 1px solid #D5E3E2;
-    border-left: 4px solid #0B6E6A;
-    border-radius: 12px;
-    padding: 0.55rem 0.85rem 0.35rem 0.85rem;
+    background: #ffffff;
+    border: 1px solid #d0d7de;
+    border-radius: 10px;
+    padding: 0.7rem 0.9rem 0.45rem 0.9rem;
 }
-div[data-testid="stMetric"] label {
-    color: #3E5554;
+div[data-testid="stMetric"]::before {
+    content: "";
+    display: block;
+    width: 28px;
+    height: 4px;
+    border-radius: 2px;
+    background: #0f766e;
+    margin-bottom: 0.45rem;
 }
-h1 {
-    letter-spacing: -0.03em;
-    padding-bottom: 0;
+div[data-testid="stHorizontalBlock"] > div:nth-child(2) div[data-testid="stMetric"]::before { background: #475569; }
+div[data-testid="stHorizontalBlock"] > div:nth-child(3) div[data-testid="stMetric"]::before { background: #c4493a; }
+div[data-testid="stMetricValue"] { color: #1f2328; font-size: 1.35rem; }
+div[data-testid="stMetricLabel"] { color: #656d76; }
+div[data-testid="stPlotlyChart"],
+div[data-testid="stDataFrame"] {
+    background: #ffffff;
+    border: 1px solid #d0d7de;
+    border-radius: 10px;
+    padding: 0.35rem 0.45rem 0.15rem 0.45rem;
 }
+div[data-testid="stTabs"] button[aria-selected="true"] { color: #0f766e; }
 </style>
 """
 
@@ -50,11 +83,11 @@ pio.templates["hda"] = go.layout.Template(
         colorway=COLORWAY,
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
-        font={"family": "Segoe UI, sans-serif", "color": "#142222"},
+        font={"family": "Segoe UI, Helvetica, Arial, sans-serif", "color": TEXT, "size": 12},
         legend={"orientation": "h", "yanchor": "bottom", "y": 1.02, "x": 0},
-        margin={"l": 8, "r": 8, "t": 36, "b": 8},
-        xaxis={"showgrid": False, "zeroline": False},
-        yaxis={"gridcolor": "#E3E8E8", "zeroline": False},
+        margin={"l": 8, "r": 8, "t": 28, "b": 8},
+        xaxis={"showgrid": False, "zeroline": False, "color": MUTED},
+        yaxis={"gridcolor": LINE, "zeroline": False, "color": MUTED},
     )
 )
 pio.templates.default = "hda"
@@ -69,5 +102,12 @@ def configure(title: str) -> None:
 
 
 def chart(fig: go.Figure, height: int = 420) -> None:
-    fig.update_layout(height=height)
+    fig.update_layout(
+        height=height,
+        paper_bgcolor="rgba(0,0,0,0)",
+        plot_bgcolor="rgba(0,0,0,0)",
+        font={"family": "Segoe UI, Helvetica, Arial, sans-serif", "color": TEXT, "size": 12},
+    )
+    fig.update_xaxes(showgrid=False, zeroline=False, color=MUTED)
+    fig.update_yaxes(gridcolor=LINE, zeroline=False, color=MUTED)
     st.plotly_chart(fig, width="stretch")

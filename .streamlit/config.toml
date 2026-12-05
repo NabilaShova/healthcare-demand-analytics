@@ -7,8 +7,8 @@ fileWatcherType = "poll"
 
 [theme]
 base = "light"
-primaryColor = "#0B6E6A"
-backgroundColor = "#F3F7F6"
-secondaryBackgroundColor = "#E5F0EF"
-textColor = "#142222"
+primaryColor = "#0f766e"
+backgroundColor = "#f6f8fa"
+secondaryBackgroundColor = "#ffffff"
+textColor = "#1f2328"
 font = "sans serif"

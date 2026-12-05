@@ -6,23 +6,100 @@ import json
 
 import pandas as pd
 import plotly.express as px
+import plotly.graph_objects as go
 import streamlit as st
 from data_access import REPORTS, load_table
-from hda_ui import BAND_COLORS, BAND_LABELS, MONTHS, chart, configure
+from hda_ui import ACCENT, BAND_COLORS, BAND_LABELS, chart, configure
+
+MODEL_LABELS = {
+    "ets": "ETS",
+    "sarima": "SARIMA",
+    "moving_average": "Moving avg",
+    "seasonal_naive": "Seas. naive",
+    "random_forest": "Rand. forest",
+}
+MODEL_ORDER = ["ETS", "SARIMA", "Moving avg", "Seas. naive", "Rand. forest"]
+
+
+def _waiting_list_figure(frame: pd.DataFrame, forecast_summary: dict) -> go.Figure:
+    series = frame.sort_values("archive_date").copy()
+    series["month"] = series["archive_date"].dt.to_period("M").dt.to_timestamp()
+    gap = pd.Timestamp("2021-06-01")
+    if gap not in set(series["month"]):
+        series = pd.concat(
+            [series, pd.DataFrame({"archive_date": [gap], "total_waiting": [float("nan")], "month": [gap]})],
+            ignore_index=True,
+        ).sort_values("archive_date")
+
+    figure = go.Figure()
+    start = series["archive_date"].min()
+    end = series["archive_date"].max()
+    train_end = pd.Timestamp(str(forecast_summary.get("train_end", "2024-12")) + "-01") + pd.offsets.MonthEnd(0)
+    validation_end = (
+        pd.Timestamp(str(forecast_summary.get("validation_end", "2025-12")) + "-01") + pd.offsets.MonthEnd(0)
+    )
+    figure.add_vrect(x0=start, x1=train_end, fillcolor="rgba(37,99,235,0.08)", line_width=0, layer="below")
+    figure.add_vrect(
+        x0=train_end, x1=validation_end, fillcolor="rgba(180,83,9,0.09)", line_width=0, layer="below"
+    )
+    figure.add_vrect(x0=validation_end, x1=end, fillcolor="rgba(15,118,110,0.12)", line_width=0, layer="below")
+    figure.add_trace(
+        go.Scatter(
+            x=series["archive_date"],
+            y=series["total_waiting"],
+            mode="lines",
+            name="Waiting list",
+            line={"color": ACCENT, "width": 2.25},
+            connectgaps=False,
+        )
+    )
+    known = series.dropna(subset=["total_waiting"])
+    before = known[known["archive_date"] < gap]
+    after = known[known["archive_date"] > gap]
+    if not before.empty and not after.empty:
+        figure.add_trace(
+            go.Scatter(
+                x=[before.iloc[-1]["archive_date"], after.iloc[0]["archive_date"]],
+                y=[before.iloc[-1]["total_waiting"], after.iloc[0]["total_waiting"]],
+                mode="lines",
+                line={"color": ACCENT, "width": 1.5, "dash": "dot"},
+                showlegend=False,
+                hoverinfo="skip",
+            )
+        )
+    if not known.empty:
+        last = known.iloc[-1]
+        figure.add_trace(
+            go.Scatter(
+                x=[last["archive_date"]],
+                y=[last["total_waiting"]],
+                mode="markers",
+                marker={"color": ACCENT, "size": 8},
+                showlegend=False,
+                hoverinfo="skip",
+            )
+        )
+    note = {"size": 11, "color": "#656d76"}
+    figure.add_annotation(x=start, y=1.08, yref="paper", text="Train", showarrow=False, font=note)
+    figure.add_annotation(
+        x=train_end, y=1.08, yref="paper", text="Validation", showarrow=False, xanchor="left", font=note
+    )
+    figure.add_annotation(
+        x=validation_end, y=1.08, yref="paper", text="Test", showarrow=False, xanchor="left", font=note
+    )
+    figure.update_layout(showlegend=False, margin={"t": 36})
+    figure.update_yaxes(title=None)
+    figure.update_xaxes(title=None)
+    return figure
+
 
 configure("Healthcare Demand Analytics")
-st.title("Irish Healthcare Demand Analytics")
-st.caption(
-    "Public open data for hospital waiting lists and annual activity. "
-    "Forecasting uses the monthly outpatient waiting-list stock. "
-    "Discharges and bed-days stay in the descriptive analysis."
-)
 
 op = load_table("ntpf_op_national.parquet", "ntpf_op_national_all.csv")
-ipdc = load_table("ntpf_ipdc_national.parquet", "ntpf_ipdc_national_all.csv")
-jq = load_table("jq12_hospital_activities.parquet", "jq12_hospital_activities.csv")
 summary_path = REPORTS / "forecast_summary.json"
+metrics_path = REPORTS / "forecast_metrics.csv"
 summary = json.loads(summary_path.read_text(encoding="utf-8")) if summary_path.exists() else {}
+forecast_metrics = pd.read_csv(metrics_path) if metrics_path.exists() else pd.DataFrame()
 
 if op is None:
     st.warning("Outpatient national series not found. Run: python -m src.pipeline")
@@ -30,132 +107,111 @@ if op is None:
 
 all_rows = op[op["adult_child"] == "All"].sort_values("archive_date").copy()
 latest = all_rows.iloc[-1]
-previous = all_rows.iloc[-2] if len(all_rows) > 1 else latest
 latest_total = int(latest["total_waiting"])
-delta = int(latest["total_waiting"] - previous["total_waiting"])
 long_wait_share = 100 * float(latest["waiting_18_plus"]) / latest_total if latest_total else 0
+start_label = pd.to_datetime(all_rows["archive_date"].iloc[0]).strftime("%b %Y")
+end_label = pd.to_datetime(latest["archive_date"]).strftime("%b %Y")
 
-metrics = st.columns(4)
-metrics[0].metric("Latest outpatient waiting list", f"{latest_total:,}", f"{delta:+,} vs previous month")
-metrics[1].metric("Latest archive date", str(pd.to_datetime(latest["archive_date"]).date()))
-metrics[2].metric("Share waiting 18+ months", f"{long_wait_share:.1f}%")
-best_test = summary.get("best_test_by_mae") or {}
-metrics[3].metric(
-    "Best test model",
-    best_test.get("model", "n/a"),
-    f"MAE {best_test['mae']:,.0f}" if best_test else None,
-)
+ets_test = forecast_metrics[
+    (forecast_metrics.get("model") == "ets") & (forecast_metrics.get("split") == "test")
+] if not forecast_metrics.empty else pd.DataFrame()
+test_mape = float(ets_test.iloc[0]["mape"]) if not ets_test.empty else None
 
-trend_col, mix_col = st.columns([1.45, 1])
-with trend_col:
-    st.subheader("Outpatient national stock")
-    trend = px.line(
-        all_rows,
-        x="archive_date",
-        y="total_waiting",
-        markers=True,
-        labels={"archive_date": "Archive date", "total_waiting": "Patients waiting"},
-    )
-    trend.update_traces(line={"width": 3})
-    chart(trend, height=420)
+st.title("Irish Healthcare Demand Analytics")
+st.caption(f"NTPF national outpatient stock · {start_label} – {end_label} · Adult and child combined")
 
+cards = st.columns(4)
+cards[0].metric("Latest waiting list", f"{latest_total:,}")
+cards[1].metric("Latest archive month", end_label)
+cards[2].metric("Waiting 18+ months", f"{long_wait_share:.1f}%")
+cards[3].metric("Best test MAPE · ETS", f"{test_mape:.2f}%" if test_mape is not None else "—")
+
+st.subheader("Outpatient waiting list")
+st.caption("Dashed segment is June 2021. Shading marks train, validation, and test.")
+chart(_waiting_list_figure(all_rows, summary), height=380)
+
+mix_col, mape_col = st.columns(2)
 with mix_col:
-    st.subheader("Latest waiting-time mix")
+    st.subheader("Latest wait-time mix")
+    st.caption(f"Share of {latest_total:,} · {end_label}")
     mix = pd.DataFrame(
         {
             "Band": [BAND_LABELS[column] for column in BAND_LABELS],
             "Patients": [float(latest[column]) for column in BAND_LABELS],
         }
     )
-    donut = px.pie(
+    mix["Share"] = mix["Patients"] / mix["Patients"].sum()
+    mix["Row"] = "Latest"
+    mix_chart = px.bar(
         mix,
-        names="Band",
-        values="Patients",
+        x="Share",
+        y="Row",
         color="Band",
+        orientation="h",
         color_discrete_map=BAND_COLORS,
-        hole=0.58,
     )
-    donut.update_traces(textposition="outside", textinfo="label+percent")
-    chart(donut, height=420)
+    mix_chart.update_layout(
+        barmode="stack",
+        bargap=0,
+        yaxis_title=None,
+        xaxis_title=None,
+        legend_title_text=None,
+        margin={"l": 8, "r": 8, "t": 8, "b": 8},
+    )
+    mix_chart.update_xaxes(tickformat=".0%", range=[0, 1])
+    mix_chart.update_yaxes(showticklabels=False)
+    chart(mix_chart, height=180)
+    share_table = mix.copy()
+    share_table["Share"] = (share_table["Share"] * 100).round(1)
+    st.dataframe(
+        share_table[["Band", "Share"]],
+        hide_index=True,
+        width="stretch",
+        column_config={"Share": st.column_config.NumberColumn("Share (%)", format="%.1f")},
+    )
+    st.caption("Waiting time is a stock of people still waiting, not treatments.")
 
-st.subheader("Seasonality and year-end level")
-all_rows["calendar_month"] = all_rows["archive_date"].dt.strftime("%b")
-all_rows["year"] = all_rows["archive_date"].dt.year.astype(str)
-season_col, year_col = st.columns(2)
-with season_col:
-    seasonal = px.line(
-        all_rows,
-        x="calendar_month",
-        y="total_waiting",
-        color="year",
-        markers=True,
-        category_orders={"calendar_month": MONTHS},
-        labels={"calendar_month": "Month", "total_waiting": "Patients waiting", "year": "Year"},
-    )
-    chart(seasonal, height=380)
-with year_col:
-    year_end = (
-        all_rows.sort_values("archive_date")
-        .groupby("year", as_index=False)
-        .tail(1)
-    )
-    yearly = px.bar(
-        year_end,
-        x="year",
-        y="total_waiting",
-        text="total_waiting",
-        labels={"year": "Year", "total_waiting": "Last observed stock"},
-    )
-    yearly.update_traces(texttemplate="%{text:,.0f}", textposition="outside")
-    chart(yearly, height=380)
+with mape_col:
+    st.subheader("Forecast MAPE by split")
+    if forecast_metrics.empty:
+        st.info("Forecast metrics are not available yet.")
+    else:
+        mape = forecast_metrics.copy()
+        mape["Model"] = mape["model"].map(MODEL_LABELS).fillna(mape["model"])
+        mape["Split"] = mape["split"].str.title()
+        mape_chart = px.bar(
+            mape,
+            x="mape",
+            y="Model",
+            color="Split",
+            barmode="group",
+            orientation="h",
+            category_orders={"Model": MODEL_ORDER, "Split": ["Validation", "Test"]},
+            color_discrete_map={"Validation": "#94a3b8", "Test": ACCENT},
+            labels={"mape": "MAPE (%)", "Model": ""},
+        )
+        mape_chart.update_layout(legend_title_text=None, yaxis={"categoryorder": "array", "categoryarray": MODEL_ORDER[::-1]})
+        chart(mape_chart, height=320)
 
+jq = load_table("jq12_hospital_activities.parquet", "jq12_hospital_activities.csv")
 if jq is not None:
-    st.subheader("Annual hospital activity beside the waiting list")
+    st.subheader("Annual activity beside the waiting list")
     discharges = jq[jq["measure"] == "DISCHARGES"].sort_values("year")
     bed_days = jq[jq["measure"] == "BEDDAYTOT"].sort_values("year")
     left, right = st.columns(2)
     with left:
-        discharge_chart = px.bar(
-            discharges,
-            x="year",
-            y="value",
-            labels={"year": "Year", "value": "Inpatient discharges"},
+        chart(
+            px.bar(discharges, x="year", y="value", labels={"year": "Year", "value": "Inpatient discharges"}),
+            height=300,
         )
-        chart(discharge_chart, height=340)
     with right:
-        bed_chart = px.line(
-            bed_days,
-            x="year",
-            y="value",
-            markers=True,
-            labels={"year": "Year", "value": "Curative bed-days"},
+        chart(
+            px.line(
+                bed_days,
+                x="year",
+                y="value",
+                markers=True,
+                labels={"year": "Year", "value": "Curative bed-days"},
+            ),
+            height=300,
         )
-        chart(bed_chart, height=340)
-    st.caption("JQ12 is an annual series with a 2020 definition break. It is not a forecast input.")
-
-if ipdc is not None and not ipdc.empty:
-    ipdc_all = ipdc[ipdc["adult_child"] == "All"].sort_values("archive_date")
-    if not ipdc_all.empty:
-        st.subheader("Inpatient and day-case waiting list")
-        ipdc_chart = px.line(
-            ipdc_all,
-            x="archive_date",
-            y="total_waiting",
-            markers=True,
-            labels={"archive_date": "Archive date", "total_waiting": "Patients waiting"},
-        )
-        chart(ipdc_chart, height=320)
-
-st.subheader("Sources")
-st.dataframe(
-    pd.DataFrame(
-        [
-            ["NTPF open data", "Monthly waiting-list stock", "PSI re-use, S.I. 279/2005"],
-            ["JQ12 and KTA30", "Annual hospital activity", "Department of Health, CC BY 4.0"],
-            ["HIPE03 and HIPE06", "Annual discharges and bed-days", "HSE via CSO PxStat, CC BY 4.0"],
-        ],
-        columns=["Source", "Role in this study", "Licence"],
-    ),
-    hide_index=True,
-    width="stretch",
-)
