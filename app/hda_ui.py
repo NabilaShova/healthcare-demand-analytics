@@ -38,7 +38,7 @@ html, body, [data-testid="stAppViewContainer"], [data-testid="stHeader"] {
     background: #f6f8fa;
 }
 div[data-testid="stMainBlockContainer"].block-container {
-    padding-top: 4.8rem;
+    padding-top: 3.5rem;
 }
 section[data-testid="stSidebar"] {
     background: #f6f8fa;
