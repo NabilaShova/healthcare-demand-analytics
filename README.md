@@ -192,7 +192,3 @@ Do not commit large raw downloads. Sidecar `.meta.json` files under `data/raw/` 
 - Statistical disclosure control aggregates small cells.
 - One missing OP month (2021-06) in the Open Data window; modelling uses limited time interpolation (`limit=1`) only inside the forecast module.
 - Model rankings differ between validation and test; short test windows can favour trend models that happen to match the holdout regime.
-
-## Project status
-
-Local analytics repository. Create the empty GitHub remote yourself, then push (see release notes / coordinator instructions for exact Git Bash commands).
