@@ -41,15 +41,30 @@ metrics[2].metric("Share waiting 18+ months", f"{long_share:.1f}%")
 metrics[3].metric("Archive date", str(pd.to_datetime(latest["archive_date"]).date()))
 
 st.subheader(f"{care} national total")
+plotted = chosen
+gap_path = PROCESSED / f"ntpf_{care.lower()}_month_gaps.csv"
+unpublished = pd.Series(dtype="datetime64[ns]")
+if gap_path.exists():
+    gap_months = pd.read_csv(gap_path, parse_dates=["month"])
+    unpublished = gap_months.loc[gap_months["is_missing"], "month"]
+    if not unpublished.empty:
+        blanks = pd.DataFrame({"archive_date": unpublished, "total_waiting": float("nan")})
+        plotted = pd.concat([chosen, blanks], ignore_index=True).sort_values("archive_date")
 trend = px.line(
-    chosen,
+    plotted,
     x="archive_date",
     y="total_waiting",
     markers=True,
     labels={"archive_date": "Archive date", "total_waiting": "Patients waiting"},
 )
-trend.update_traces(line={"width": 3})
+trend.update_traces(line={"width": 3}, connectgaps=False)
 chart(trend)
+if not unpublished.empty:
+    st.caption(
+        "NTPF did not publish an archive for "
+        + ", ".join(pd.to_datetime(unpublished).dt.strftime("%B %Y"))
+        + ". That month is left blank."
+    )
 
 bands = chosen.melt(
     id_vars=["archive_date"],
@@ -107,16 +122,3 @@ if hospital is not None:
     ranking.update_yaxes(categoryorder="total ascending")
     chart(ranking, height=520)
 
-gaps_path = PROCESSED / f"ntpf_{care.lower()}_month_gaps.csv"
-if gaps_path.exists():
-    gaps = pd.read_csv(gaps_path, parse_dates=["month"])
-    missing = gaps.loc[gaps["is_missing"], "month"]
-    st.subheader("Coverage")
-    if missing.empty:
-        st.success("No missing month inside the published span.")
-    else:
-        st.warning(
-            "Missing inside the published span: "
-            + ", ".join(missing.dt.strftime("%Y-%m"))
-            + "."
-        )

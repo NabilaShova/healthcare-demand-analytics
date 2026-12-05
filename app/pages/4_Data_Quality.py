@@ -58,26 +58,13 @@ else:
         st.caption(f"Report generated {generated}")
 
     waiting = report.get("waiting_list") or {}
-    missing_months = waiting.get("missing_months_in_span") or []
-    other_issues = []
-    for issue in report.get("issues") or []:
-        text = str(issue)
-        if missing_months and "missing month" in text:
-            continue
-        other_issues.append(text)
-
-    if missing_months:
-        month_label = "month" if len(missing_months) == 1 else "months"
-        st.warning(
-            "The outpatient national series is missing "
-            f"{len(missing_months)} {month_label} inside the published span: "
-            + ", ".join(missing_months)
-            + "."
-        )
+    other_issues = [
+        str(issue)
+        for issue in (report.get("issues") or [])
+        if "missing month" not in str(issue)
+    ]
     for issue in other_issues:
         st.warning(issue)
-    if not missing_months and not other_issues:
-        st.success("No data-quality issues recorded.")
     st.subheader("Outpatient waiting-list coverage")
     st.caption(
         " · ".join(
@@ -104,15 +91,15 @@ else:
     if gaps_path.exists():
         gaps = pd.read_csv(gaps_path, parse_dates=["month"])
         chart(_coverage_figure(gaps), height=320)
-        st.caption("Green months are present. Red months are missing inside the published span. Blank cells are outside the span.")
-
-    missing_months = waiting.get("missing_months_in_span") or []
-    if missing_months:
-        st.dataframe(
-            pd.DataFrame({"Missing month": missing_months}),
-            hide_index=True,
-            width="stretch",
-        )
+        unpublished = gaps.loc[gaps["is_missing"], "month"]
+        if unpublished.empty:
+            st.caption("Every month in the published span has an archive. Blank cells are outside the span.")
+        else:
+            st.caption(
+                "NTPF did not publish an outpatient archive for "
+                + ", ".join(unpublished.dt.strftime("%B %Y"))
+                + ". That month is red. Green months are present, and blank cells are outside the span."
+            )
 
     st.subheader("Annual activity tables")
     activity_rows = []
