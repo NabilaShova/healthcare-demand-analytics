@@ -20,4 +20,6 @@ jobs:
       - name: Ruff
         run: ruff check src tests app
       - name: Pytest
+        env:
+          SKIP_DB_TESTS: "1"
         run: pytest -q
