@@ -23,6 +23,16 @@ data/processed/**
 !data/processed/.gitkeep
 !data/processed/samples/
 !data/processed/samples/**
+!data/processed/ntpf_op_hospital.parquet
+!data/processed/ntpf_op_national.parquet
+!data/processed/ntpf_ipdc_hospital.parquet
+!data/processed/ntpf_ipdc_national.parquet
+!data/processed/jq12_hospital_activities.parquet
+!data/processed/kta30_summary.parquet
+!data/processed/hipe03_activity.parquet
+!data/processed/hipe06_activity.parquet
+!data/processed/ntpf_op_month_gaps.csv
+!data/processed/ntpf_ipdc_month_gaps.csv
 
 # Local outputs that may be regenerated
 reports/logs/**

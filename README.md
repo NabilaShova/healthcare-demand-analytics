@@ -1,7 +1,26 @@
 # Irish Healthcare Demand Analytics and Hospital Resource Planning
 
 Public-data analytics for Irish hospital waiting lists and annual hospital activity.  
-Forecasting is limited to **NTPF monthly outpatient national waiting-list totals**. Annual discharges and bed-days from JQ12 / KTA30 / HIPE are descriptive and diagnostic only.
+Forecasting uses the **NTPF monthly outpatient national waiting-list stock**. Annual discharges and bed-days from JQ12, KTA30, and HIPE stay in the descriptive analysis.
+
+## Usefulness and contribution
+
+Irish hospital demand is published as separate official series that answer different questions. NTPF waiting lists are a **monthly stock** of people still waiting. JQ12, KTA30, and HIPE discharges and bed-days are **annual activity**. Putting those series on one chart, or training a forecast on the annual files, treats a snapshot and a yearly flow as the same measurement. This repository is a reproducible data-science study of which public series can support a forecast, how that forecast should be tested, and what the annual activity series can still explain beside it.
+
+### What the study contributes
+
+- **A defined forecasting target.** The only modelled series is the national outpatient waiting-list total for adults and children together, at monthly frequency. Inpatient and day-case waiting lists are explored descriptively. Annual activity is kept out of the training data because no public monthly discharge or bed-day series matches that design.
+- **A chronological experiment, not a random split.** Training ends in December 2024 (45 months), validation covers 2025 (12 months), and the test window is the months after validation through the latest archive (10 months in the recorded run). Future months never enter training. That is the evaluation a planning series actually has to survive.
+- **A baseline-first model comparison.** Every run fits a seasonal naive forecast, a moving average, ETS, and SARIMA. Random forest is included when the training window is long enough. On the recorded run the validation leader is the seasonal naive model (MAE about 19,355; MAPE 3.13%). The test leader is ETS (MAE about 3,772; MAPE 0.57%). Publishing both rankings is the result: a more flexible model is not automatically the one that should be trusted, and a short test window can favour a different method from the validation window.
+- **Cleaning that is part of the method.** Archive dates are parsed day-first. Thousands separators are removed before numeric conversion. Hospital-level and specialty-level files are not added together. An Adult+Child national series is built by summing those groups. The single missing outpatient month (June 2021) is left missing in the published series and is interpolated, with a one-month limit, only inside the forecast module.
+- **Quality and provenance as outputs, not as an afterword.** Each download keeps its URL, retrieval time, byte size, and SHA-256. The quality report counts months, names the gap, and records row counts and year spans for the annual tables. A later analyst can see whether a changed forecast came from a changed file or from a changed model.
+- **A boundary for decision support.** The waiting list counts people still waiting. It does not count treatments, removals, or referrals. A lower stock can come from more treatment, fewer referrals, reclassification, or disclosure control. JQ12 carries a series break from 2020, when private acute hospitals entered the activity figures. Those limits are why the dashboard separates the forecast page from the annual activity page.
+
+### What a reader can use it for
+
+A health-service analyst can see how large the outpatient stock is, how much of it sits beyond 18 months, and whether that mix is shifting. A forecasting reviewer can compare five models on the same chronological cuts and see the residual pattern, rather than a single accuracy number. A data engineer can rerun the ingest, check the hashes, and load the same grain into PostgreSQL views. The contribution is the joined-up, auditable analysis of public Irish hospital demand, with the forecast restricted to the series whose frequency and definition can support it.
+
+The recorded numbers behind these claims are in the next section and in `reports/forecast_summary.json`, `reports/forecast_metrics.csv`, and `reports/data_quality_report.json`.
 
 ## What this repository contains
 
@@ -137,7 +156,7 @@ export PYTHONPATH=.
 streamlit run app/Home.py
 ```
 
-Pages: Executive Overview (Home), Hospital Activity, Waiting List Analytics, Predictive Analytics, Data Quality.
+Pages: Executive Overview (Home), Hospital Activity, Waiting List Analytics, Predictive Analytics, Data Quality. The browser tab uses `app/assets/favicon.png`.
 
 ## Tests and lint
 

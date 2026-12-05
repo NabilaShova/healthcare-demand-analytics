@@ -2,67 +2,121 @@
 
 from __future__ import annotations
 
-from pathlib import Path
-
 import pandas as pd
 import plotly.express as px
 import streamlit as st
+from data_access import PROCESSED, load_table
+from hda_ui import BAND_COLORS, BAND_LABELS, chart, configure
 
-ROOT = Path(__file__).resolve().parents[2]
-PROCESSED = ROOT / "data" / "processed"
-
-st.set_page_config(page_title="Waiting List Analytics", layout="wide")
+configure("Waiting List Analytics")
 st.title("Waiting List Analytics")
 
 care = st.sidebar.selectbox("Care type", ["OP", "IPDC"])
 adult = st.sidebar.selectbox("Adult / Child / All", ["All", "Adult", "Child"])
 
-n_path = PROCESSED / f"ntpf_{care.lower()}_national.parquet"
-h_path = PROCESSED / f"ntpf_{care.lower()}_hospital.parquet"
+sample_name = "ntpf_op_national_all.csv" if care == "OP" else "ntpf_ipdc_national_all.csv"
+national = load_table(f"ntpf_{care.lower()}_national.parquet", sample_name)
+hospital = load_table(f"ntpf_{care.lower()}_hospital.parquet")
 
-if not n_path.exists():
+if national is None:
     st.warning("National processed file missing. Run the pipeline.")
     st.stop()
 
-national = pd.read_parquet(n_path)
-national = national[national["adult_child"] == adult].sort_values("archive_date")
+chosen = national[national["adult_child"] == adult].sort_values("archive_date").copy()
+if chosen.empty:
+    st.warning(f"No {adult} rows in the {care} series currently loaded. Choose All, or run the pipeline for the Adult and Child splits.")
+    st.stop()
 
-st.subheader(f"{care} national total ({adult})")
-fig = px.line(national, x="archive_date", y="total_waiting")
-st.plotly_chart(fig, use_container_width=True)
+latest = chosen.iloc[-1]
+previous = chosen.iloc[-2] if len(chosen) > 1 else latest
+total = float(latest["total_waiting"])
+long_share = 100 * float(latest["waiting_18_plus"]) / total if total else 0
+metrics = st.columns(4)
+metrics[0].metric(f"{care} waiting list ({adult})", f"{int(total):,}")
+metrics[1].metric(
+    "Change vs previous archive",
+    f"{int(total - float(previous['total_waiting'])):+,}",
+)
+metrics[2].metric("Share waiting 18+ months", f"{long_share:.1f}%")
+metrics[3].metric("Archive date", str(pd.to_datetime(latest["archive_date"]).date()))
 
-st.subheader("Waiting-time bands")
-band_cols = ["waiting_0_6", "waiting_6_12", "waiting_12_18", "waiting_18_plus"]
-long = national.melt(
+st.subheader(f"{care} national total")
+trend = px.line(
+    chosen,
+    x="archive_date",
+    y="total_waiting",
+    markers=True,
+    labels={"archive_date": "Archive date", "total_waiting": "Patients waiting"},
+)
+trend.update_traces(line={"width": 3})
+chart(trend)
+
+bands = chosen.melt(
     id_vars=["archive_date"],
-    value_vars=band_cols,
+    value_vars=list(BAND_LABELS),
     var_name="band",
     value_name="patients",
 )
-st.plotly_chart(
-    px.area(long, x="archive_date", y="patients", color="band"),
-    use_container_width=True,
-)
+bands["band"] = bands["band"].map(BAND_LABELS)
+band_col, share_col = st.columns(2)
+with band_col:
+    st.subheader("Patients by waiting-time band")
+    area = px.area(
+        bands,
+        x="archive_date",
+        y="patients",
+        color="band",
+        color_discrete_map=BAND_COLORS,
+        labels={"archive_date": "Archive date", "patients": "Patients", "band": "Band"},
+    )
+    chart(area, height=400)
+with share_col:
+    st.subheader("Band share of the stock")
+    shares = bands.copy()
+    shares["share"] = shares["patients"] / shares.groupby("archive_date")["patients"].transform("sum")
+    share_chart = px.area(
+        shares,
+        x="archive_date",
+        y="share",
+        color="band",
+        color_discrete_map=BAND_COLORS,
+        labels={"archive_date": "Archive date", "share": "Share of stock", "band": "Band"},
+    )
+    share_chart.update_yaxes(tickformat=".0%")
+    chart(share_chart, height=400)
 
-if h_path.exists():
-    hosp = pd.read_parquet(h_path)
-    latest = hosp["archive_date"].max()
+if hospital is not None:
+    latest_date = hospital["archive_date"].max()
+    snap = hospital[hospital["archive_date"] == latest_date]
+    if adult != "All" and "adult_child" in snap.columns:
+        snap = snap[snap["adult_child"] == adult]
     snap = (
-        hosp[hosp["archive_date"] == latest]
-        .groupby("hospital_name", as_index=False)["total_waiting"]
+        snap.groupby("hospital_name", as_index=False)["total_waiting"]
         .sum()
         .sort_values("total_waiting", ascending=False)
-        .head(20)
+        .head(15)
     )
-    st.subheader(f"Top hospitals on {pd.to_datetime(latest).date()}")
-    st.plotly_chart(
-        px.bar(snap, x="total_waiting", y="hospital_name", orientation="h"),
-        use_container_width=True,
+    st.subheader(f"Largest hospital stocks on {pd.to_datetime(latest_date).date()}")
+    ranking = px.bar(
+        snap,
+        x="total_waiting",
+        y="hospital_name",
+        orientation="h",
+        labels={"total_waiting": "Patients waiting", "hospital_name": "Hospital"},
     )
+    ranking.update_yaxes(categoryorder="total ascending")
+    chart(ranking, height=520)
 
 gaps_path = PROCESSED / f"ntpf_{care.lower()}_month_gaps.csv"
 if gaps_path.exists():
     gaps = pd.read_csv(gaps_path, parse_dates=["month"])
-    missing = gaps[gaps["is_missing"]]
-    st.subheader("Missing months in span")
-    st.dataframe(missing, hide_index=True)
+    missing = gaps.loc[gaps["is_missing"], "month"]
+    st.subheader("Coverage")
+    if missing.empty:
+        st.success("No missing month inside the published span.")
+    else:
+        st.warning(
+            "Missing inside the published span: "
+            + ", ".join(missing.dt.strftime("%Y-%m"))
+            + "."
+        )

@@ -3,74 +3,154 @@
 from __future__ import annotations
 
 import json
-from pathlib import Path
 
 import pandas as pd
 import plotly.express as px
 import streamlit as st
+from data_access import REPORTS
+from hda_ui import chart, configure
 
-ROOT = Path(__file__).resolve().parents[2]
-REPORTS = ROOT / "reports"
-PROCESSED = ROOT / "data" / "processed"
-
-st.set_page_config(page_title="Predictive Analytics", layout="wide")
+configure("Predictive Analytics")
 st.title("Predictive Analytics")
 st.caption(
-    "Chronological train / validation / test on NTPF outpatient national totals. "
-    "Discharges and bed-days are out of scope for forecasting."
+    "Chronological train, validation, and test on the NTPF outpatient national total. "
+    "Annual discharges and bed-days are outside this forecast."
 )
 
 metrics_path = REPORTS / "forecast_metrics.csv"
 preds_path = REPORTS / "forecast_predictions.csv"
 summary_path = REPORTS / "forecast_summary.json"
 
-if not metrics_path.exists():
+if not metrics_path.exists() or not preds_path.exists():
     st.warning("Run forecasting first: python -m src.pipeline")
     st.stop()
 
 metrics = pd.read_csv(metrics_path)
-preds = pd.read_csv(preds_path, parse_dates=["month"])
+predictions = pd.read_csv(preds_path, parse_dates=["month"])
 summary = json.loads(summary_path.read_text(encoding="utf-8")) if summary_path.exists() else {}
 
-st.subheader("Split summary")
-st.json(
-    {
-        "train_n": summary.get("train_n"),
-        "validation_n": summary.get("validation_n"),
-        "test_n": summary.get("test_n"),
-        "train_end": summary.get("train_end"),
-        "validation_end": summary.get("validation_end"),
-        "best_validation_by_mae": summary.get("best_validation_by_mae"),
-        "best_test_by_mae": summary.get("best_test_by_mae"),
-    }
+train_n = summary.get("train_n", "—")
+validation_n = summary.get("validation_n", "—")
+test_n = summary.get("test_n", "—")
+best_validation = summary.get("best_validation_by_mae") or {}
+best_test = summary.get("best_test_by_mae") or {}
+
+st.subheader("Evaluation design")
+cards = st.columns(5)
+cards[0].metric("Train months", train_n, f"through {summary.get('train_end', '—')}")
+cards[1].metric("Validation months", validation_n, f"through {summary.get('validation_end', '—')}")
+cards[2].metric("Test months", test_n)
+cards[3].metric(
+    "Best validation model",
+    best_validation.get("model", "—"),
+    f"MAE {best_validation['mae']:,.0f}" if best_validation else None,
+)
+cards[4].metric(
+    "Best test model",
+    best_test.get("model", "—"),
+    f"MAE {best_test['mae']:,.0f}" if best_test else None,
 )
 
-st.subheader("Metrics by model and split")
+test_order = (
+    metrics.loc[metrics["split"] == "test"]
+    .sort_values("mae")["model"]
+    .tolist()
+)
+error_col, mape_col = st.columns(2)
+with error_col:
+    st.subheader("Absolute error")
+    mae_chart = px.bar(
+        metrics,
+        x="model",
+        y="mae",
+        color="split",
+        barmode="group",
+        category_orders={"model": test_order, "split": ["validation", "test"]},
+        labels={"model": "Model", "mae": "MAE (patients)", "split": "Split"},
+    )
+    chart(mae_chart, height=400)
+with mape_col:
+    st.subheader("Percentage error")
+    mape_chart = px.bar(
+        metrics,
+        x="model",
+        y="mape",
+        color="split",
+        barmode="group",
+        category_orders={"model": test_order, "split": ["validation", "test"]},
+        labels={"model": "Model", "mape": "MAPE (%)", "split": "Split"},
+    )
+    chart(mape_chart, height=400)
+
+st.subheader("Metrics")
+display = metrics.sort_values(["split", "mae"]).copy()
+display["mae"] = display["mae"].round(1)
+display["rmse"] = display["rmse"].round(1)
+display["mape"] = display["mape"].round(2)
 st.dataframe(
-    metrics.sort_values(["split", "mae"]).style.format(
-        {"mae": "{:.1f}", "rmse": "{:.1f}", "mape": "{:.2f}"}
-    ),
+    display,
     hide_index=True,
+    width="stretch",
+    column_config={
+        "mae": st.column_config.NumberColumn("MAE", format=",.1f"),
+        "rmse": st.column_config.NumberColumn("RMSE", format=",.1f"),
+        "mape": st.column_config.NumberColumn("MAPE (%)", format="%.2f"),
+        "n": "Months",
+        "model": "Model",
+        "split": "Split",
+    },
 )
 
-split = st.selectbox("Show predictions for split", sorted(preds["split"].unique()))
-sub = preds[preds["split"] == split]
-fig = px.line(sub, x="month", y="y_pred", color="model")
-actual = sub.drop_duplicates("month")[["month", "y_true"]]
-fig.add_scatter(x=actual["month"], y=actual["y_true"], mode="lines+markers", name="Actual")
-st.plotly_chart(fig, use_container_width=True)
-
-st.subheader("Residuals")
-st.plotly_chart(
-    px.box(sub, x="model", y="residual", points="all"),
-    use_container_width=True,
+split = st.selectbox("Prediction window", sorted(predictions["split"].unique()))
+window = predictions[predictions["split"] == split].copy()
+st.subheader(f"Actual stock and model predictions — {split}")
+forecast = px.line(
+    window,
+    x="month",
+    y="y_pred",
+    color="model",
+    labels={"month": "Month", "y_pred": "Patients", "model": "Model"},
 )
+actual = window.drop_duplicates("month")
+forecast.add_scatter(
+    x=actual["month"],
+    y=actual["y_true"],
+    mode="lines+markers",
+    name="Actual",
+    line={"color": "#142222", "width": 3},
+)
+chart(forecast, height=460)
+
+residual_box_col, residual_time_col = st.columns(2)
+with residual_box_col:
+    st.subheader("Residual spread")
+    boxes = px.box(
+        window,
+        x="model",
+        y="residual",
+        color="model",
+        points="all",
+        labels={"model": "Model", "residual": "Actual − predicted"},
+    )
+    boxes.update_layout(showlegend=False)
+    chart(boxes, height=400)
+with residual_time_col:
+    st.subheader("Residual over time")
+    residual_line = px.line(
+        window,
+        x="month",
+        y="residual",
+        color="model",
+        markers=True,
+        labels={"month": "Month", "residual": "Actual − predicted", "model": "Model"},
+    )
+    residual_line.add_hline(y=0, line_dash="dot", line_color="#8AA0A0")
+    chart(residual_line, height=400)
 
 st.markdown(
     """
-**Notes**
-- Seasonal naive, moving average, ETS, and SARIMA are always attempted.
-- Random Forest runs only when training length meets the configured minimum.
-- If a simple baseline has the lowest MAE, that is reported without adjustment.
+Seasonal naive, moving average, ETS, and SARIMA are fit on every run.
+Random forest is fit when the training window meets the configured minimum length.
+The lowest MAE is reported as the leader for that split, including when the leader is the seasonal naive baseline.
 """
 )
